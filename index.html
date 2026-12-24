@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUANTUMedu — Premium Global Education Platform</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#191926" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #BFA8FF; }
+    .glass-shell { background: #F7F8FA; box-shadow: 0 25px 60px -15px rgba(25, 25, 38, 0.25); }
+    .sidebar { background: #191926; }
+    .lime-accent { background: #D4F366; color: #191926; }
+    .nav-item.active { background: #D4F366; color: #191926; font-weight: 700; }
+    .nav-item { color: #A0A0B2; transition: all 0.2s ease; }
+    .nav-item:hover:not(.active) { color: #FFFFFF; background: rgba(255,255,255,0.06); }
+    .dark-reader { background: #14141F !important; color: #E5E7EB !important; }
+    .dark-reader .reader-card { background: #1E1E2E !important; border-color: #2D2D42 !important; color: #F3F4F6 !important; }
+  </style>
+</head>
+<body class="min-h-screen p-2 md:p-6 flex items-center justify-center">
+  <!-- SKRINI YA KWANZA: LOGIN & REGISTER GATE -->
+  <div id="auth-gate" class="w-full max-w-md bg-white rounded-3xl p-7 shadow-xl space-y-5">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl lime-accent flex items-center justify-center font-extrabold text-xl">Q</div>
+      <div>
+        <h1 class="font-extrabold text-xl text-[#191926] leading-none">QUANTUM<span class="text-[#191926]">edu</span></h1>
+        <p class="text-xs text-gray-500 mt-1">Ingia au jisajili na uthibitishe email yako kwanza</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2 bg-gray-100 p-1 rounded-2xl text-xs font-bold">
+      <button type="button" id="gate-tab-login" onclick="setAuthMode('login')" class="py-2 rounded-xl bg-[#191926] text-[#D4F366]">Login</button>
+      <button type="button" id="gate-tab-register" onclick="setAuthMode('register')" class="py-2 rounded-xl text-gray-700">Register</button>
+    </div>
+
+    <form onsubmit="submitAuth(event)" class="space-y-3">
+      <div id="gate-name-wrap" class="hidden">
+        <label for="gate-name" class="block text-xs font-bold text-[#191926] mb-1">Full Name</label>
+        <input id="gate-name" type="text" placeholder="Mfano: Amina Hassan" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+      </div>
+      <div>
+        <label for="gate-email" class="block text-xs font-bold text-[#191926] mb-1">Email Address</label>
+        <input id="gate-email" type="email" required placeholder="mwanafunzi@email.com" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+      </div>
+      <div>
+        <label for="gate-password" class="block text-xs font-bold text-[#191926] mb-1">Password</label>
+        <input id="gate-password" type="password" required minlength="6" placeholder="Angalau herufi 6" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+      </div>
+      <p id="gate-status" class="text-xs font-semibold text-emerald-700"></p>
+      <p id="gate-error" class="text-xs font-semibold text-red-600"></p>
+      <button id="gate-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-[#191926] text-[#D4F366] text-sm font-bold">Login</button>
+    </form>
+
+    <p class="text-[11px] text-center text-gray-400">© 2026 <strong class="text-[#191926]">Abuumaths</strong> — QUANTUMedu</p>
+  </div>
+
+  <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 bg-black/50 hidden z-30 lg:hidden"></div>
+
+  <div class="glass-shell hidden w-full max-w-[1440px] rounded-[28px] overflow-hidden flex-col lg:flex-row min-h-[88vh] relative">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar fixed lg:static inset-y-0 left-0 z-40 w-[260px] lg:w-[250px] p-5 flex flex-col justify-between shrink-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div>
+        <div class="flex items-center justify-between px-2 mb-8">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl lime-accent flex items-center justify-center font-extrabold text-xl">Q</div>
+            <div>
+              <h1 class="text-white font-extrabold text-lg tracking-tight leading-none">QUANTUM<span class="text-[#D4F366]">edu</span></h1>
+              <p class="text-[11px] text-gray-400 mt-1">Global Learning Hub</p>
+            </div>
+          </div>
+          <button onclick="toggleDrawer(false)" class="lg:hidden text-gray-400 hover:text-white text-lg px-2">✕</button>
+        </div>
+        <nav class="space-y-2" id="nav-menu">
+          <button onclick="switchTab('dashboard', this)" class="nav-item active w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm">📊 Dashboard</button>
+          <button onclick="switchTab('library', this)" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm">📚 Online Library</button>
+          <button onclick="switchTab('courses', this)" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm">🎓 Courses</button>
+          <button onclick="switchTab('tutor', this)" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm">🤖 AI Tutor</button>
+          <button onclick="switchTab('quiz', this)" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm">📝 Quiz & Tests</button>
+        </nav>
+      </div>
+
+      <div class="mt-8">
+        <div class="bg-[#D4F366] rounded-3xl p-4 text-[#191926] mb-4">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-bold uppercase tracking-wider opacity-75">QUANTUM Pro</p>
+            <span id="pro-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#191926] text-[#D4F366]">FREE</span>
+          </div>
+          <h3 id="pro-card-title" class="font-extrabold text-base mt-1 leading-snug">Unlock 5,000+ eBooks & AI Tools</h3>
+          <button onclick="openProModal()" id="pro-card-btn" class="mt-3 w-full py-2 bg-[#191926] text-white rounded-xl text-xs font-bold">Explore Pro</button>
+        </div>
+        <p class="text-[11px] text-center text-gray-500">© 2026 <span class="text-[#D4F366] font-semibold">Abuumaths</span></p>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="flex-1 p-5 md:p-8 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+          <div class="flex items-center gap-3">
+            <button onclick="toggleDrawer(true)" class="lg:hidden w-10 h-10 rounded-2xl bg-[#191926] text-[#D4F366] flex items-center justify-center text-lg font-bold">☰</button>
+            <div>
+              <h2 class="text-2xl md:text-3xl font-extrabold text-[#191926]" id="page-title">Welcome back, Scholar 👋</h2>
+              <p class="text-sm text-gray-500 mt-1" id="page-subtitle">Here is your global learning overview for today.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <input type="text" id="global-search" onkeyup="handleGlobalSearch()" placeholder="Search books, courses, lessons..." class="bg-white border border-gray-200 rounded-full px-4 py-2.5 text-sm w-48 md:w-64 shadow-sm" />
+            <button onclick="openAuthModal()" id="auth-header-btn" class="px-4 py-2.5 rounded-full bg-[#191926] text-[#D4F366] text-xs font-bold shrink-0">Account</button>
+            <button onclick="logoutUser()" id="logout-header-btn" class="hidden px-3 py-2.5 rounded-full bg-white border border-gray-200 text-xs font-bold text-gray-700 shrink-0">Logout</button>
+            <div id="user-avatar" class="w-10 h-10 rounded-full bg-[#191926] text-[#D4F366] font-bold flex items-center justify-center shrink-0">AM</div>
+          </div>
+        </header>
+
+        <div id="global-search-results" class="hidden mb-6 bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-3"></div>
+
+        <!-- DASHBOARD -->
+        <section id="tab-dashboard" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100">
+              <h4 class="font-bold text-sm text-[#191926]">📐 Quantum Calculus</h4>
+              <p class="text-xs text-gray-500 mt-1" id="dash-calc-progress">Loading progress...</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100">
+              <h4 class="font-bold text-sm text-[#191926]">⚡ Modern Physics</h4>
+              <p class="text-xs text-gray-500 mt-1" id="dash-phys-progress">Loading progress...</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100">
+              <h4 class="font-bold text-sm text-[#191926]">🏆 Best Quiz Score</h4>
+              <p class="text-xs text-gray-500 mt-1" id="dash-quiz-best">No attempts yet</p>
+            </div>
+          </div>
+
+          <div id="pro-vault-banner" class="hidden bg-[#191926] text-white p-5 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase text-[#D4F366]">QUANTUM Pro Vault Unlocked</p>
+              <p class="text-sm text-gray-300 mt-0.5" id="pro-meta-label">Export all your saved study notes or manage your Pro plan.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="exportNotes()" class="px-4 py-2 rounded-xl bg-[#D4F366] text-[#191926] text-xs font-bold">⬇ Export Notes</button>
+              <button onclick="openProModal()" class="px-4 py-2 rounded-xl bg-white/10 text-white text-xs font-bold">Manage Plan</button>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-lg text-[#191926]">Hours Activity</h3>
+              <span class="text-xs bg-gray-100 px-3 py-1 rounded-full font-semibold text-gray-600">Weekly</span>
+            </div>
+            <div class="flex items-end justify-between h-40 gap-2 px-2">
+              <div class="w-6 bg-[#191926] rounded-full h-20"></div>
+              <div class="w-6 bg-[#191926] rounded-full h-28"></div>
+              <div class="w-6 bg-[#D4F366] rounded-full h-36"></div>
+              <div class="w-6 bg-[#191926] rounded-full h-16"></div>
+              <div class="w-6 bg-[#191926] rounded-full h-24"></div>
+              <div class="w-6 bg-[#191926] rounded-full h-14"></div>
+              <div class="w-6 bg-[#191926] rounded-full h-24"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LIBRARY -->
+        <section id="tab-library" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center gap-2" id="category-filters"></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="book-grid"></div>
+        </section>
+
+        <!-- COURSES -->
+        <section id="tab-courses" class="hidden space-y-5">
+          <div id="courses-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- AI TUTOR -->
+        <section id="tab-tutor" class="hidden">
+          <div class="bg-white rounded-3xl border border-gray-100 flex flex-col h-[540px] overflow-hidden shadow-sm">
+            <div class="bg-[#191926] text-white p-4 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-bold text-sm">🤖 QUANTUM AI Tutor</p>
+                <p id="ai-mode-label" class="text-[11px] text-[#D4F366]">Mode: Offline Math & Science Solver</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="openApiKeyModal()" class="text-xs px-3 py-1 rounded-full bg-[#D4F366] text-[#191926] font-bold">⚙️ API Key</button>
+                <button onclick="clearChat()" class="text-xs px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-gray-200">Clear</button>
+              </div>
+            </div>
+            <div class="px-4 py-2.5 bg-gray-50 border-b flex flex-wrap gap-2">
+              <button onclick="usePrompt('derivative of x^4')" class="text-xs px-3 py-1 rounded-full bg-white border border-gray-200 font-semibold">📐 d/dx(x⁴)</button>
+              <button onclick="usePrompt('integral of x^2')" class="text-xs px-3 py-1 rounded-full bg-white border border-gray-200 font-semibold">∫ ∫x² dx</button>
+              <button onclick="usePrompt('solve 2x + 6 = 0')" class="text-xs px-3 py-1 rounded-full bg-white border border-gray-200 font-semibold">🧮 Linear eq</button>
+              <button onclick="usePrompt('quadratic x^2 - 5x + 6 = 0')" class="text-xs px-3 py-1 rounded-full bg-white border border-gray-200 font-semibold">📊 Quadratic</button>
+            </div>
+            <div id="chat-messages" class="flex-1 p-4 space-y-3 overflow-y-auto bg-gray-50"></div>
+            <form onsubmit="sendMessage(event)" class="p-3 bg-white border-t flex gap-2">
+              <input id="chat-input" type="text" placeholder="Ask anything or type: derivative of x^3, solve 2x+6=0..." class="flex-1 bg-gray-100 rounded-full px-4 py-2.5 text-sm" required />
+              <button id="send-btn" class="px-5 py-2.5 rounded-full bg-[#191926] text-[#D4F366] font-bold text-sm">Send</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- QUIZ -->
+        <section id="tab-quiz" class="hidden space-y-4">
+          <div class="bg-white p-6 rounded-3xl border border-gray-100 max-w-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="font-extrabold text-lg text-[#191926]">Global Mastery Quiz</h3>
+                <p class="text-xs text-gray-500" id="quiz-best-badge">Best Score: —</p>
+              </div>
+              <div class="flex flex-wrap gap-2" id="quiz-topic-filters"></div>
+            </div>
+            <div id="quiz-container" class="space-y-4"></div>
+            <button onclick="gradeQuiz()" class="mt-5 px-5 py-2.5 rounded-full bg-[#191926] text-[#D4F366] font-bold text-sm">Submit & Explain</button>
+            <div id="quiz-result" class="mt-4 text-sm space-y-2"></div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="mt-10 pt-4 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
+        <p>© 2026 <strong class="text-[#191926]">Abuumaths</strong> — QUANTUMedu Global Platform. All rights reserved.</p>
+        <p>Built for Worldwide Learners 🌍</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- AUTH MODAL (KWA KUANGALIA AKAUNTI Ukiwa NDANI) -->
+  <div id="auth-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-lg text-[#191926]">Student Account</h3>
+        <button onclick="closeAuthModal()" class="text-sm font-bold text-gray-500">✕</button>
+      </div>
+      <div class="bg-gray-50 rounded-2xl p-4 text-xs space-y-1.5">
+        <p><strong>Name:</strong> <span id="modal-user-name">—</span></p>
+        <p><strong>Email:</strong> <span id="modal-user-email">—</span></p>
+        <p><strong>Student ID:</strong> <span id="modal-user-id">—</span></p>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeAuthModal()" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold">Close</button>
+        <button onclick="closeAuthModal(); logoutUser();" class="px-4 py-2 rounded-xl bg-[#191926] text-[#D4F366] text-xs font-bold">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRO MODAL: TZS + MIXX BY YAS + WHATSAPP + BACKEND PRO -->
+  <div id="pro-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white w-full max-w-lg rounded-3xl p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-lg text-[#191926]">QUANTUM Pro Subscription (TZS)</h3>
+        <button onclick="closeProModal()" class="text-sm font-bold text-gray-500">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button id="plan-btn-Free" onclick="selectPlan('Free')" class="p-3 rounded-2xl border text-left">
+          <p class="text-[10px] font-bold text-gray-400">FREE</p>
+          <p class="text-sm font-extrabold text-[#191926]">TZS 0</p>
+          <p class="text-[11px] text-gray-500">Core books & solver</p>
+        </button>
+        <button id="plan-btn-Pro Monthly" onclick="selectPlan('Pro Monthly')" class="p-3 rounded-2xl border-2 border-[#191926] bg-[#D4F366]/30 text-left">
+          <p class="text-[10px] font-bold text-[#191926]">PRO MONTHLY</p>
+          <p class="text-sm font-extrabold text-[#191926]">TZS 20,000/mo</p>
+          <p class="text-[11px] text-gray-700">Notes export + vault</p>
+        </button>
+        <button id="plan-btn-Lifetime" onclick="selectPlan('Lifetime')" class="p-3 rounded-2xl border text-left">
+          <p class="text-[10px] font-bold text-gray-400">LIFETIME</p>
+          <p class="text-sm font-extrabold text-[#191926]">TZS 100,000</p>
+          <p class="text-[11px] text-gray-500">All vaults + updates</p>
+        </button>
+      </div>
+
+      <div class="bg-[#191926] text-white rounded-2xl p-4 space-y-2 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-[#D4F366] uppercase">Mixx by Yas Payment</span>
+          <button onclick="copyPayNumber()" class="px-2.5 py-1 rounded-lg bg-[#D4F366] text-[#191926] font-bold">Copy Number</button>
+        </div>
+        <p class="text-sm font-extrabold tracking-wide">255705149954</p>
+        <p class="text-gray-300">Recipient: <strong>Abuumaths / QUANTUMedu</strong></p>
+        <p class="text-gray-300">Account: <strong id="pro-account-label">Hajaingia</strong></p>
+        <p class="text-gray-300">Selected Plan: <strong id="selected-plan-label" class="text-white">Pro Monthly (TZS 20,000/mo)</strong></p>
+        <p class="text-gray-300">WhatsApp Verification: <strong id="wa-display-label">Weka namba kamili chini</strong></p>
+        <p id="copy-status" class="text-[11px] text-[#D4F366] font-semibold"></p>
+      </div>
+
+      <div class="space-y-2.5">
+        <label for="pro-wa-input" class="block text-xs font-bold text-[#191926]">Namba Kamili ya WhatsApp (tarakimu 12+, mfano 255...)</label>
+        <input id="pro-wa-input" type="tel" oninput="updateWhatsAppNumber()" placeholder="255..." class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+
+        <label for="pro-ref-input" class="block text-xs font-bold text-[#191926]">Transaction / Reference ID (Baada ya kulipa Mixx by Yas)</label>
+        <input id="pro-ref-input" type="text" placeholder="Weka Reference ID ya SMS yako" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+
+        <p id="pro-backend-status" class="text-xs font-semibold text-gray-600"></p>
+        <p id="pro-error" class="text-xs font-semibold text-red-600"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button onclick="setPlan('Free')" class="px-3.5 py-2 rounded-xl bg-gray-100 text-xs font-bold text-gray-700">Switch to Free</button>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="checkProFromBackend()" class="px-3.5 py-2 rounded-xl bg-[#191926] text-[#D4F366] text-xs font-bold">Check Pro Status (Backend)</button>
+          <button onclick="sendWhatsAppProof()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Send Proof on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GEMINI API KEY MODAL -->
+  <div id="apikey-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-lg text-[#191926]">Gemini API Key</h3>
+        <button onclick="closeApiKeyModal()" class="text-sm font-bold text-gray-500">✕</button>
+      </div>
+      <p class="text-xs text-gray-500">Saved only in your browser's <code>localStorage</code>. Leave blank to use Offline Math & Science Solver.</p>
+      <input id="gemini-key-input" type="password" placeholder="AIza..." class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm" />
+      <div class="flex justify-end gap-2">
+        <button onclick="clearApiKey()" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold">Use Offline Mode</button>
+        <button onclick="saveApiKey()" class="px-4 py-2 rounded-xl bg-[#191926] text-[#D4F366] text-xs font-bold">Save Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-APP EBOOK READER -->
+  <div id="reader-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-3 md:p-5 z-50">
+    <div id="reader-box" class="bg-white w-full max-w-4xl rounded-3xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="p-4 border-b flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 id="reader-title" class="font-extrabold text-base"></h3>
+          <p id="reader-author" class="text-xs text-gray-500"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="toggleBookmark()" id="bookmark-btn" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">🔖 Bookmark</button>
+          <button onclick="changeFont(-2)" class="px-2.5 py-1.5 rounded-lg bg-gray-100 text-xs font-bold">A-</button>
+          <button onclick="changeFont(2)" class="px-2.5 py-1.5 rounded-lg bg-gray-100 text-xs font-bold">A+</button>
+          <button onclick="toggleDarkReader()" class="px-2.5 py-1.5 rounded-lg bg-[#191926] text-[#D4F366] text-xs font-bold">🌙</button>
+          <button onclick="closeReader()" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-600 text-xs font-bold">✕</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 flex-1 overflow-hidden">
+        <div class="border-r p-3 space-y-1.5 overflow-y-auto bg-gray-50/70" id="chapter-list"></div>
+        <div class="md:col-span-3 flex flex-col overflow-y-auto">
+          <div id="reader-content" class="reader-card p-6 md:p-8 flex-1 text-base leading-relaxed"></div>
+          <div class="p-4 border-t bg-gray-50 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="reader-note" class="text-xs font-bold text-gray-700">📝 Personal Study Note (Saved automatically)</label>
+              <span id="note-status" class="text-[11px] text-emerald-600 font-semibold"></span>
+            </div>
+            <textarea id="reader-note" oninput="saveNote()" rows="2" placeholder="Write formulas, summaries, or questions for this chapter..." class="w-full rounded-xl border border-gray-200 p-2.5 text-sm bg-white"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="px-4 py-3 border-t flex items-center justify-between bg-white text-xs">
+        <button onclick="prevChapter()" class="px-4 py-2 rounded-xl bg-gray-100 font-bold">← Previous Chapter</button>
+        <span id="reader-progress" class="font-bold text-gray-600"></span>
+        <button onclick="nextChapter()" class="px-4 py-2 rounded-xl bg-[#191926] text-[#D4F366] font-bold">Next Chapter →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PAYMENT_NUMBER = "255705149954";
+    const BACKEND_PRO_URL = "";
+
+    const PLAN_PRICES_TZS = {
+      "Free": "TZS 0",
+      "Pro Monthly": "TZS 20,000/mo",
+      "Lifetime": "TZS 100,000"
+    };
+
+    const BOOKS = [
+      {
+        id: "calc-101", title: "Foundations of Calculus", author: "Abuumaths", category: "Mathematics", pages: "320 pages",
+        chapters: [
+          { title: "Ch. 1: Limits & Continuity", body: "<p>Calculus studies continuous change. A limit describes the value a function approaches as its input gets arbitrarily close to a target point.</p>" },
+          { title: "Ch. 2: Derivatives", body: "<p>The derivative measures instantaneous rate of change. For f(x) = xⁿ, f'(x) = n·xⁿ⁻¹.</p>" },
+          { title: "Ch. 3: Definite Integrals", body: "<p>Integration accumulates quantities and computes signed area under a curve.</p>" }
+        ]
+      },
+      {
+        id: "phys-201", title: "Quantum Mechanics Basics", author: "Dr. Alan Wright", category: "Physics", pages: "280 pages",
+        chapters: [
+          { title: "Ch. 1: Wave-Particle Duality", body: "<p>At atomic scales, light and matter exhibit both wave interference and particle interactions.</p>" },
+          { title: "Ch. 2: Superposition & States", body: "<p>Quantum states are represented by probability amplitudes.</p>" }
+        ]
+      },
+      {
+        id: "cs-301", title: "Python & AI Architecture", author: "Sarah Jenkins", category: "Computer Science", pages: "410 pages",
+        chapters: [
+          { title: "Ch. 1: Clean Python Data Structures", body: "<p>Lists, dictionaries, and generators power data pipelines and numerical workflows.</p>" },
+          { title: "Ch. 2: Building AI Assistants", body: "<p>Effective AI apps combine structured prompts, context, and clear UI feedback.</p>" }
+        ]
+      }
+    ];
+
+    const COURSES = [
+      { id: "course-calc", title: "Calculus & Differential Equations", instructor: "Abuumaths", lessons: ["Limits & One-Sided Bounds", "Power & Chain Rules", "Related Rates Word Problems", "Intro to Separable ODEs"] },
+      { id: "course-phys", title: "Modern Physics & Quantum Lab", instructor: "Dr. Elena Vance", lessons: ["Photoelectric Effect", "de Broglie Wavelength", "Uncertainty Principle"] },
+      { id: "course-py", title: "Python for Scientific Computing", instructor: "Abuumaths", lessons: ["Variables & Loops", "Functions & Modules", "NumPy Arrays Basics"] }
+    ];
+
+    const QUIZ = [
+      { topic: "Math", q: "Derivative of x² is?", options: ["x", "2x", "x²"], answer: 1, explain: "By the power rule, d/dx(x²) = 2x." },
+      { topic: "Math", q: "Integral of 1 with respect to x is?", options: ["0", "x + C", "x²"], answer: 1, explain: "Antiderivative of 1 is x plus integration constant C." },
+      { topic: "Physics", q: "Discrete packets of light energy are called?", options: ["Neutrons", "Photons", "Quarks"], answer: 1, explain: "Einstein and Planck described light quanta as photons." },
+      { topic: "Python", q: "Copyright owner of QUANTUMedu is?", options: ["Abuumaths", "Eduplex", "None"], answer: 0, explain: "QUANTUMedu is copyrighted under Abuumaths." }
+    ];
+
+    const STORAGE_KEY = "quantumedu_state_v9";
+    const defaultState = {
+      user: null,
+      plan: "Free", proRef: "", whatsappNumber: "", apiKey: "",
+      bookmarks: {}, notes: {}, progress: {}, completedLessons: {}, bestQuiz: null,
+      chat: [{ role: "ai", text: "Hello! Try a math prompt like 'derivative of x^4', 'integral of x^2', 'solve 2x + 6 = 0', or add a Gemini API key in ⚙️ API Key." }]
+    };
+    let state = { ...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
+    if (!Array.isArray(state.chat) || state.chat.length === 0) state.chat = [...defaultState.chat];
+
+    let authMode = "login";
+    let pendingPlan = state.plan === "Free" ? "Pro Monthly" : state.plan;
+    let activeCategory = "All";
+    let activeQuizTopic = "All";
+    let currentBookIdx = 0;
+    let currentChapterIdx = 0;
+    let fontSize = 16;
+
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function normalizeWhatsApp(raw) { return (raw || "").replace(/\D/g, ""); }
+
+    function updateAuthUI() {
+      const gate = document.getElementById('auth-gate');
+      const shell = document.querySelector('.glass-shell');
+      const loginBtn = document.getElementById('auth-header-btn');
+      const logoutBtn = document.getElementById('logout-header-btn');
+      const avatar = document.getElementById('user-avatar');
+      const accLabel = document.getElementById('pro-account-label');
+      const loggedIn = !!(state.user && state.user.email);
+
+      if (gate) gate.classList.toggle('hidden', loggedIn);
+      if (shell) {
+        shell.classList.toggle('hidden', !loggedIn);
+        shell.classList.toggle('flex', loggedIn);
+      }
+
+      if (loggedIn) {
+        const initials = (state.user.name || state.user.email).slice(0, 2).toUpperCase();
+        loginBtn.textContent = state.user.studentId || state.user.email;
+        logoutBtn.classList.remove('hidden');
+        avatar.textContent = initials;
+        accLabel.textContent = `${state.user.email}${state.user.studentId ? ` (${state.user.studentId})` : ""}`;
+        document.getElementById('modal-user-name').textContent = state.user.name || "—";
+        document.getElementById('modal-user-email').textContent = state.user.email || "—";
+        document.getElementById('modal-user-id').textContent = state.user.studentId || "—";
+      } else {
+        loginBtn.textContent = "Account";
+        logoutBtn.classList.add('hidden');
+        avatar.textContent = "AM";
+        accLabel.textContent = "Hajaingia";
+      }
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      window.authMode = authMode;
+      const isReg = mode === "register";
+      document.getElementById('gate-name-wrap').classList.toggle('hidden', !isReg);
+      document.getElementById('gate-submit-btn').textContent = isReg ? "Register & Send Verification" : "Login";
+      document.getElementById('gate-tab-login').className = !isReg ? "py-2 rounded-xl bg-[#191926] text-[#D4F366]" : "py-2 rounded-xl text-gray-700";
+      document.getElementById('gate-tab-register').className = isReg ? "py-2 rounded-xl bg-[#191926] text-[#D4F366]" : "py-2 rounded-xl text-gray-700";
+      document.getElementById('gate-error').textContent = "";
+      document.getElementById('gate-status').textContent = "";
+    }
+
+    function openAuthModal() { const m = document.getElementById('auth-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeAuthModal() { const m = document.getElementById('auth-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    function syncWhatsAppDisplay() {
+      const clean = normalizeWhatsApp(state.whatsappNumber);
+      document.getElementById('wa-display-label').textContent = clean ? `+${clean}` : "Weka namba kamili chini";
+    }
+    function updateWhatsAppNumber() {
+      state.whatsappNumber = normalizeWhatsApp(document.getElementById('pro-wa-input').value);
+      saveState(); syncWhatsAppDisplay();
+      document.getElementById('pro-error').textContent = "";
+    }
+    function updateProUI() {
+      const isPro = state.plan !== "Free";
+      document.getElementById('pro-badge').textContent = isPro ? state.plan.toUpperCase() : "FREE";
+      document.getElementById('pro-card-title').textContent = isPro ? "Pro Vault & Export Unlocked" : "Unlock 5,000+ eBooks & AI Tools";
+      document.getElementById('pro-card-btn').textContent = isPro ? "Manage Plan" : "Explore Pro";
+      document.getElementById('pro-vault-banner').classList.toggle('hidden', !isPro);
+      document.getElementById('pro-meta-label').textContent = state.proRef
+        ? `Plan: ${state.plan} • Ref: ${state.proRef} • Mixx: ${PAYMENT_NUMBER}`
+        : `Plan: ${state.plan} • Verified via Backend Pro`;
+    }
+    function selectPlan(plan) {
+      pendingPlan = plan;
+      const priceLabel = PLAN_PRICES_TZS[plan] || "TZS 0";
+      document.getElementById('selected-plan-label').textContent = `${plan} (${priceLabel})`;
+      document.getElementById('pro-error').textContent = "";
+      ["Free", "Pro Monthly", "Lifetime"].forEach(p => {
+        const btn = document.getElementById(`plan-btn-${p}`);
+        if (!btn) return;
+        btn.className = p === plan
+          ? "p-3 rounded-2xl border-2 border-[#191926] bg-[#D4F366]/30 text-left"
+          : "p-3 rounded-2xl border text-left";
+      });
+    }
+    function openProModal() {
+      pendingPlan = state.plan === "Free" ? "Pro Monthly" : state.plan;
+      selectPlan(pendingPlan);
+      updateAuthUI();
+      document.getElementById('pro-wa-input').value = state.whatsappNumber || "";
+      document.getElementById('pro-ref-input').value = state.proRef || "";
+      document.getElementById('copy-status').textContent = "";
+      document.getElementById('pro-backend-status').textContent = "";
+      document.getElementById('pro-error').textContent = "";
+      syncWhatsAppDisplay();
+      const m = document.getElementById('pro-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeProModal() { const m = document.getElementById('pro-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function copyPayNumber() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PAYMENT_NUMBER).catch(() => {});
+      }
+      document.getElementById('copy-status').textContent = `Copied ${PAYMENT_NUMBER} ✓`;
+    }
+    async function checkProFromBackend() {
+      const ref = document.getElementById('pro-ref-input').value.trim();
+      const statusEl = document.getElementById('pro-backend-status');
+      const errEl = document.getElementById('pro-error');
+      errEl.textContent = "";
+      if (!state.user || !state.user.email) {
+        errEl.textContent = "Ingia kwanza ili Backend Pro itambue akaunti yako.";
+        return;
+      }
+      if (ref) state.proRef = ref;
+      saveState();
+      if (!BACKEND_PRO_URL) {
+        statusEl.textContent = "Backend Pro haijaunganishwa bado (weka BACKEND_PRO_URL). Tumia 'Send Proof on WhatsApp'.";
+        return;
+      }
+      statusEl.textContent = "Inahakiki hali ya Pro kwenye server...";
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (state.user.token) headers["Authorization"] = `Bearer ${state.user.token}`;
+        const res = await fetch(`${BACKEND_PRO_URL}/api/pro/status`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ email: state.user.email, studentId: state.user.studentId, reference_id: ref })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data && data.active) {
+          state.plan = data.plan || pendingPlan;
+          saveState(); updateProUI();
+          statusEl.textContent = `Pro imethibitishwa ✓ (${state.plan})`;
+        } else {
+          state.plan = "Free";
+          saveState(); updateProUI();
+          statusEl.textContent = "Bado haijathibitishwa (pending).";
+        }
+      } catch (e) {
+        errEl.textContent = `Imeshindwa kuwasiliana na Backend Pro: ${e.message}`;
+        statusEl.textContent = "";
+      }
+    }
+    function sendWhatsAppProof() {
+      const wa = normalizeWhatsApp(document.getElementById('pro-wa-input').value || state.whatsappNumber);
+      const ref = document.getElementById('pro-ref-input').value.trim();
+      if (!state.user || !state.user.email) {
+        document.getElementById('pro-error').textContent = "Ingia kwanza ili email yako ijumuishwe kwenye risiti.";
+        return;
+      }
+      if (wa.length < 12) {
+        document.getElementById('pro-error').textContent = "Weka namba kamili ya WhatsApp (tarakimu 12+, mfano 255...).";
+        return;
+      }
+      if (!ref || ref.length < 4) {
+        document.getElementById('pro-error').textContent = "Weka Transaction / Reference ID ya Mixx by Yas kwanza.";
+        return;
+      }
+      state.whatsappNumber = wa;
+      state.proRef = ref;
+      saveState(); syncWhatsAppDisplay();
+      const priceLabel = PLAN_PRICES_TZS[pendingPlan] || "TZS 0";
+      const text = encodeURIComponent(
+        `Habari Abuumaths, nimelipa QUANTUMedu Pro (${pendingPlan} - ${priceLabel}) kupitia Mixx by Yas ${PAYMENT_NUMBER}. Email: ${state.user.email} (${state.user.studentId}). Ref: ${ref}`
+      );
+      window.open(`https://wa.me/${wa}?text=${text}`, "_blank");
+    }
+    function setPlan(plan) {
+      state.plan = plan;
+      if (plan === "Free") state.proRef = "";
+      saveState(); updateProUI(); closeProModal();
+    }
+    function exportNotes() {
+      const entries = Object.entries(state.notes || {}).filter(([, v]) => v && v.trim());
+      const content = entries.length
+        ? entries.map(([k, v]) => `[${k}]\n${v}`).join("\n\n---\n\n")
+        : "No saved study notes yet.";
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "QUANTUMedu-Abuumaths-Notes.txt"; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function updateAiModeLabel() {
+      document.getElementById('ai-mode-label').textContent = state.apiKey
+        ? "Mode: Gemini AI Connected"
+        : "Mode: Offline Math & Science Solver";
+    }
+    function openApiKeyModal() {
+      document.getElementById('gemini-key-input').value = state.apiKey || "";
+      const m = document.getElementById('apikey-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeApiKeyModal() { const m = document.getElementById('apikey-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function saveApiKey() {
+      state.apiKey = document.getElementById('gemini-key-input').value.trim();
+      saveState(); updateAiModeLabel(); closeApiKeyModal();
+    }
+    function clearApiKey() { state.apiKey = ""; saveState(); updateAiModeLabel(); closeApiKeyModal(); }
+
+    function solveOfflineMath(msg) {
+      const s = msg.toLowerCase().replace(/\s+/g, " ").trim();
+      const dMatch = s.match(/derivative(?:\s+of)?\s+x\^(\d+)/);
+      if (dMatch) {
+        const n = Number(dMatch[1]);
+        return `d/dx(x^${n}) = ${n === 1 ? "1" : `${n}x^${n - 1}`}`;
+      }
+      const iMatch = s.match(/integral(?:\s+of)?\s+x\^(\d+)/);
+      if (iMatch) {
+        const n = Number(iMatch[1]) + 1;
+        return `∫ x^${iMatch[1]} dx = (1/${n})x^${n} + C`;
+      }
+      const linMatch = s.match(/solve\s+(-?\d*\.?\d*)x\s*([+-]\s*\d+\.?\d*)\s*=\s*0/);
+      if (linMatch) {
+        const a = linMatch[1] === "" || linMatch[1] === "+" ? 1 : linMatch[1] === "-" ? -1 : Number(linMatch[1]);
+        const b = Number(linMatch[2].replace(/\s+/g, ""));
+        return `x = ${(-b / a).toFixed(4).replace(/\.?0+$/, "")}`;
+      }
+      const quadMatch = s.match(/quadratic\s+x\^2\s*([+-]\s*\d+)\s*x\s*([+-]\s*\d+)\s*=\s*0/);
+      if (quadMatch) {
+        const b = Number(quadMatch[1].replace(/\s+/g, ""));
+        const c = Number(quadMatch[2].replace(/\s+/g, ""));
+        const disc = b * b - 4 * c;
+        if (disc < 0) return `Complex roots: (${-b}/2) ± i·√(${-disc})/2`;
+        const r1 = (-b + Math.sqrt(disc)) / 2;
+        const r2 = (-b - Math.sqrt(disc)) / 2;
+        return `Roots: x₁ = ${r1}, x₂ = ${r2}`;
+      }
+      if (s.includes("formula")) return "Key formulas: d/dx(xⁿ)=nxⁿ⁻¹, F=ma, E=mc², v=Δx/Δt.";
+      return `Offline Solver: Try 'derivative of x^4', 'integral of x^2', 'solve 2x + 6 = 0', or add a Gemini API key in ⚙️ API Key for open-ended questions.`;
+    }
+
+    async function callGemini(prompt) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `You are QUANTUMedu AI Tutor by Abuumaths. Give a clear, concise educational answer: ${prompt}` }] }]
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "No response text returned.";
+    }
+
+    function toggleDrawer(open) {
+      const sb = document.getElementById('sidebar'); const bd = document.getElementById('drawer-backdrop');
+      if (open) { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); }
+      else { sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
+    }
+    function switchTab(id, btn) {
+      document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + id).classList.remove('hidden');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      toggleDrawer(false);
+    }
+
+    function handleGlobalSearch() {
+      const q = document.getElementById('global-search').value.toLowerCase().trim();
+      const box = document.getElementById('global-search-results');
+      filterLibrary();
+      if (!q) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      const bookMatches = BOOKS.filter(b => b.title.toLowerCase().includes(q) || b.category.toLowerCase().includes(q) || b.author.toLowerCase().includes(q));
+      const courseMatches = COURSES.filter(c => c.title.toLowerCase().includes(q) || c.lessons.some(l => l.toLowerCase().includes(q)));
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="flex justify-between"><p class="text-xs font-extrabold uppercase text-gray-500">Results: "${q}"</p><button onclick="clearGlobalSearch()" class="text-xs font-bold underline">Clear</button></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+          <div><p class="font-bold text-xs text-gray-400 mb-1">BOOKS (${bookMatches.length})</p>${bookMatches.map(b => `<button onclick="openReader(${BOOKS.findIndex(x => x.id === b.id)})" class="block w-full text-left px-3 py-2 rounded-xl bg-gray-50 font-semibold mb-1">📚 ${b.title}</button>`).join('') || '<p class="text-xs text-gray-400">None</p>'}</div>
+          <div><p class="font-bold text-xs text-gray-400 mb-1">COURSES (${courseMatches.length})</p>${courseMatches.map(c => `<button onclick="switchTab('courses', document.querySelectorAll('.nav-item')[2])" class="block w-full text-left px-3 py-2 rounded-xl bg-gray-50 font-semibold mb-1">🎓 ${c.title}</button>`).join('') || '<p class="text-xs text-gray-400">None</p>'}</div>
+        </div>`;
+    }
+    function clearGlobalSearch() { document.getElementById('global-search').value = ''; handleGlobalSearch(); }
+
+    function getCourseProgress(course) {
+      const done = course.lessons.filter((_, idx) => !!state.completedLessons[`${course.id}:${idx}`]).length;
+      return Math.round((done / course.lessons.length) * 100);
+    }
+    function renderCourses() {
+      document.getElementById('courses-grid').innerHTML = COURSES.map(c => {
+        const pct = getCourseProgress(c);
+        return `<div class="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+          <div class="flex items-start justify-between gap-3"><div><h4 class="font-extrabold text-base text-[#191926]">${c.title}</h4><p class="text-xs text-gray-500">Instructor: ${c.instructor}</p></div><span class="text-xs font-bold bg-[#D4F366] text-[#191926] px-3 py-1 rounded-full">${pct}%</span></div>
+          <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden"><div class="bg-[#191926] h-full" style="width:${pct}%"></div></div>
+          <div class="space-y-2">${c.lessons.map((lesson, idx) => {
+            const key = `${c.id}:${idx}`; const checked = !!state.completedLessons[key];
+            return `<label class="flex items-center justify-between p-3 rounded-2xl bg-gray-50 cursor-pointer text-sm"><span class="flex items-center gap-2.5"><input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleLesson('${key}')" class="accent-[#191926] w-4 h-4" /><span class="${checked ? 'line-through text-gray-400' : 'text-[#191926] font-medium'}">${lesson}</span></span><span class="text-[11px] font-bold ${checked ? 'text-emerald-600' : 'text-gray-400'}">${checked ? 'Done' : 'Lesson'}</span></label>`;
+          }).join('')}</div>
+        </div>`;
+      }).join('');
+      const calc = COURSES.find(x => x.id === 'course-calc'); const phys = COURSES.find(x => x.id === 'course-phys');
+      if (calc) document.getElementById('dash-calc-progress').textContent = `${getCourseProgress(calc)}% completed • ${calc.lessons.length} lessons`;
+      if (phys) document.getElementById('dash-phys-progress').textContent = `${getCourseProgress(phys)}% completed • ${phys.lessons.length} lessons`;
+    }
+    function toggleLesson(key) { if (state.completedLessons[key]) delete state.completedLessons[key]; else state.completedLessons[key] = true; saveState(); renderCourses(); }
+
+    function renderCategories() {
+      const cats = ["All", ...new Set(BOOKS.map(b => b.category))];
+      document.getElementById('category-filters').innerHTML = cats.map(c => `<button onclick="selectCategory('${c}')" class="px-4 py-1.5 rounded-full text-xs font-bold ${activeCategory === c ? 'bg-[#191926] text-[#D4F366]' : 'bg-white text-gray-600 border border-gray-200'}">${c}</button>`).join('');
+    }
+    function selectCategory(cat) { activeCategory = cat; renderCategories(); filterLibrary(); }
+    function renderBooks(list) {
+      document.getElementById('book-grid').innerHTML = list.map((b) => {
+        const realIdx = BOOKS.findIndex(x => x.id === b.id); const savedCh = state.progress[b.id] ?? 0;
+        const pct = Math.round(((savedCh + 1) / b.chapters.length) * 100); const hasBookmark = !!state.bookmarks[b.id];
+        return `<div class="bg-white p-5 rounded-3xl border border-gray-100 flex flex-col justify-between"><div>
+          <div class="flex items-center justify-between gap-2"><p class="text-[11px] font-bold uppercase text-gray-400">${b.category}</p>${hasBookmark ? '<span class="text-[11px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">🔖 Saved</span>' : ''}</div>
+          <h4 class="font-extrabold text-base text-[#191926] mt-1">${b.title}</h4><p class="text-xs text-gray-500 mt-1">By ${b.author} • ${b.pages}</p>
+          <div class="mt-3"><div class="flex justify-between text-[11px] text-gray-500 mb-1"><span>Progress</span><span>${pct}%</span></div><div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden"><div class="bg-[#191926] h-full" style="width:${pct}%"></div></div></div>
+        </div><button onclick="openReader(${realIdx})" class="mt-4 w-full py-2.5 rounded-2xl bg-[#191926] text-[#D4F366] text-xs font-bold">${savedCh > 0 ? 'Continue Reading' : 'Read Now'}</button></div>`;
+      }).join('');
+    }
+    function filterLibrary() {
+      const q = document.getElementById('global-search').value.toLowerCase().trim();
+      renderBooks(BOOKS.filter(b => (activeCategory === "All" || b.category === activeCategory) && (!q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.category.toLowerCase().includes(q))));
+    }
+
+    function openReader(bookIdx) {
+      currentBookIdx = bookIdx; const book = BOOKS[bookIdx];
+      currentChapterIdx = state.bookmarks[book.id] ?? state.progress[book.id] ?? 0;
+      renderChapterView(); const m = document.getElementById('reader-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function renderChapterView() {
+      const book = BOOKS[currentBookIdx]; const ch = book.chapters[currentChapterIdx];
+      state.progress[book.id] = currentChapterIdx; saveState();
+      document.getElementById('reader-title').textContent = book.title;
+      document.getElementById('reader-author').textContent = `By ${book.author} • ${book.chapters.length} Chapters`;
+      document.getElementById('reader-content').innerHTML = `<h4 class="text-xl font-extrabold mb-3">${ch.title}</h4>${ch.body}`;
+      document.getElementById('reader-progress').textContent = `Chapter ${currentChapterIdx + 1} of ${book.chapters.length}`;
+      const isBookmarked = state.bookmarks[book.id] === currentChapterIdx;
+      const bmBtn = document.getElementById('bookmark-btn');
+      bmBtn.textContent = isBookmarked ? "🔖 Bookmarked" : "🔖 Bookmark";
+      bmBtn.className = isBookmarked ? "px-3 py-1.5 rounded-lg bg-[#191926] text-[#D4F366] text-xs font-bold" : "px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold";
+      document.getElementById('chapter-list').innerHTML = book.chapters.map((c, idx) => `<button onclick="jumpChapter(${idx})" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold ${idx === currentChapterIdx ? 'bg-[#191926] text-[#D4F366]' : 'text-gray-700 hover:bg-gray-100'}">${c.title}</button>`).join('');
+      document.getElementById('reader-note').value = state.notes[`${book.id}:${currentChapterIdx}`] || "";
+      document.getElementById('note-status').textContent = ""; filterLibrary();
+    }
+    function jumpChapter(idx) { currentChapterIdx = idx; renderChapterView(); }
+    function prevChapter() { if (currentChapterIdx > 0) { currentChapterIdx--; renderChapterView(); } }
+    function nextChapter() { const book = BOOKS[currentBookIdx]; if (currentChapterIdx < book.chapters.length - 1) { currentChapterIdx++; renderChapterView(); } }
+    function toggleBookmark() { const book = BOOKS[currentBookIdx]; if (state.bookmarks[book.id] === currentChapterIdx) delete state.bookmarks[book.id]; else state.bookmarks[book.id] = currentChapterIdx; saveState(); renderChapterView(); }
+    function saveNote() { const book = BOOKS[currentBookIdx]; state.notes[`${book.id}:${currentChapterIdx}`] = document.getElementById('reader-note').value; saveState(); document.getElementById('note-status').textContent = "Saved ✓"; }
+    function closeReader() { const m = document.getElementById('reader-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function changeFont(d) { fontSize = Math.min(28, Math.max(12, fontSize + d)); document.getElementById('reader-content').style.fontSize = fontSize + 'px'; }
+    function toggleDarkReader() { document.getElementById('reader-box').classList.toggle('dark-reader'); }
+
+    function renderChat() {
+      const box = document.getElementById('chat-messages');
+      box.innerHTML = state.chat.map(item => item.role === 'user'
+        ? `<div class="text-right"><span class="inline-block bg-[#191926] text-[#D4F366] rounded-2xl px-4 py-2.5 text-sm max-w-[85%] text-left">${item.text}</span></div>`
+        : `<div class="text-left"><span class="inline-block bg-white border rounded-2xl px-4 py-2.5 text-sm max-w-[85%] text-gray-800 whitespace-pre-line">${item.text}</span></div>`
+      ).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+    function usePrompt(p) { const i = document.getElementById('chat-input'); i.value = p; i.focus(); }
+    async function sendMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input'); const btn = document.getElementById('send-btn');
+      const msg = input.value.trim(); if (!msg) return;
+      state.chat.push({ role: 'user', text: msg }); input.value = ''; renderChat();
+      btn.disabled = true; btn.textContent = "...";
+      let reply = "";
+      if (state.apiKey) {
+        try { reply = await callGemini(msg); }
+        catch (err) { reply = `${solveOfflineMath(msg)}\n(Gemini request failed: ${err.message})`; }
+      } else {
+        reply = solveOfflineMath(msg);
+      }
+      state.chat.push({ role: 'ai', text: reply }); saveState(); renderChat();
+      btn.disabled = false; btn.textContent = "Send";
+    }
+    function clearChat() { state.chat = [...defaultState.chat]; saveState(); renderChat(); }
+
+    function getFilteredQuiz() { return activeQuizTopic === "All" ? QUIZ : QUIZ.filter(q => q.topic === activeQuizTopic); }
+    function renderQuizFilters() {
+      const topics = ["All", ...new Set(QUIZ.map(q => q.topic))];
+      document.getElementById('quiz-topic-filters').innerHTML = topics.map(t => `<button onclick="selectQuizTopic('${t}')" class="px-3 py-1 rounded-full text-xs font-bold ${activeQuizTopic === t ? 'bg-[#191926] text-[#D4F366]' : 'bg-gray-100 text-gray-600'}">${t}</button>`).join('');
+    }
+    function selectQuizTopic(t) { activeQuizTopic = t; renderQuizFilters(); renderQuiz(); document.getElementById('quiz-result').innerHTML = ''; }
+    function updateQuizBestUI() {
+      const best = state.bestQuiz;
+      document.getElementById('quiz-best-badge').textContent = best ? `Best Score: ${best.score}/${best.total} (${best.topic})` : "Best Score: —";
+      document.getElementById('dash-quiz-best').textContent = best ? `${best.score}/${best.total} on ${best.topic}` : "No attempts yet";
+    }
+    function renderQuiz() {
+      const items = getFilteredQuiz();
+      document.getElementById('quiz-container').innerHTML = items.map((item, idx) => `<div class="p-4 rounded-2xl bg-gray-50"><span class="text-[10px] font-bold uppercase text-gray-400">${item.topic}</span><p class="font-bold text-sm text-[#191926] mt-0.5 mb-2">${idx + 1}. ${item.q}</p>${item.options.map((o, i) => `<label class="block text-sm py-0.5"><input type="radio" name="q${idx}" value="${i}"> ${o}</label>`).join('')}</div>`).join('');
+    }
+    function gradeQuiz() {
+      const items = getFilteredQuiz(); let score = 0;
+      const explanations = items.map((item, idx) => {
+        const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+        const isCorrect = sel && Number(sel.value) === item.answer;
+        if (isCorrect) score++;
+        return `<div class="p-3 rounded-xl ${isCorrect ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-900'}"><strong>Q${idx + 1}:</strong> ${isCorrect ? 'Correct ✓' : 'Review'} — ${item.explain}</div>`;
+      });
+      if (!state.bestQuiz || score >= state.bestQuiz.score) { state.bestQuiz = { score, total: items.length, topic: activeQuizTopic }; saveState(); }
+      updateQuizBestUI();
+      document.getElementById('quiz-result').innerHTML = `<p class="font-extrabold text-[#191926]">Score: ${score} / ${items.length}</p>${explanations.join('')}`;
+    }
+
+    window.state = state;
+    window.authMode = authMode;
+    window.saveState = saveState;
+    window.updateAuthUI = updateAuthUI;
+    window.updateProUI = updateProUI;
+    window.closeAuthModal = closeAuthModal;
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    updateAuthUI(); updateProUI(); syncWhatsAppDisplay(); updateAiModeLabel(); renderCategories(); renderBooks(BOOKS); renderCourses(); renderChat(); renderQuizFilters(); renderQuiz(); updateQuizBestUI();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendEmailVerification,
+      updateProfile,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVxYk6XF1oPjh5VcfxDdmFf7Gnfnp3d0M",
+      authDomain: "quantumedu-cf634.firebaseapp.com",
+      projectId: "quantumedu-cf634",
+      storageBucket: "quantumedu-cf634.firebasestorage",
+      messagingSenderId: "274505652047",
+      appId: "1:274505652047:web:88982f53ce23b548e7973a"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user && user.emailVerified) {
+        const token = await user.getIdToken();
+        window.state.user = {
+          name: user.displayName || user.email.split("@")[0],
+          email: user.email,
+          studentId: `QTM-${user.uid.slice(0, 6).toUpperCase()}`,
+          token
+        };
+        window.saveState();
+        window.updateAuthUI();
+        window.updateProUI();
+      } else {
+        window.state.user = null;
+        window.state.plan = "Free";
+        window.saveState();
+        window.updateAuthUI();
+        window.updateProUI();
+        if (user && !user.emailVerified) await signOut(auth);
+      }
+    });
+
+    window.submitAuth = async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("gate-name").value.trim();
+      const email = document.getElementById("gate-email").value.trim();
+      const password = document.getElementById("gate-password").value;
+      const errEl = document.getElementById("gate-error");
+      const statusEl = document.getElementById("gate-status");
+      errEl.textContent = "";
+      statusEl.textContent = "";
+
+      try {
+        if (window.authMode === "register") {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (name) await updateProfile(cred.user, { displayName: name });
+          await sendEmailVerification(cred.user);
+          await signOut(auth);
+          statusEl.textContent = "Akaunti imeundwa! Tumekutumia link ya uthibitisho kwenye email yako. Bofya link hiyo kisha urudi ku-Login.";
+        } else {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          if (!cred.user.emailVerified) {
+            await sendEmailVerification(cred.user);
+            await signOut(auth);
+            errEl.textContent = "Email yako bado haijathibitishwa. Tumekutumia link mpya — kagua inbox/spam kisha u-Login tena.";
+            return;
+          }
+          const token = await cred.user.getIdToken();
+          window.state.user = {
+            name: cred.user.displayName || email.split("@")[0],
+            email: cred.user.email,
+            studentId: `QTM-${cred.user.uid.slice(0, 6).toUpperCase()}`,
+            token
+          };
+          window.saveState();
+          window.updateAuthUI();
+          window.updateProUI();
+        }
+      } catch (err) {
+        errEl.textContent = err.message;
+      }
+    };
+
+    window.logoutUser = async function () {
+      await signOut(auth);
+      window.state.user = null;
+      window.state.plan = "Free";
+      window.saveState();
+      window.updateAuthUI();
+      window.updateProUI();
+    };
+  </script>
+</body>
+</html>
