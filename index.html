@@ -181,13 +181,22 @@
             </div>
             <div class="flex flex-wrap gap-2 mt-4" id="category-filters"></div>
           </div>
+          <div class="rounded-3xl bg-white border border-gray-100 p-5 md:p-6 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div><p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-indigo-500">Made for QUANTUMedu learners</p>
+              <h4 class="font-extrabold text-lg text-[#191926] mt-1">QUANTUMedu Study Guides</h4>
+              <p class="text-xs text-gray-500 mt-1">Original learning guides. Read them directly inside QUANTUMedu, even when using the app offline after they have loaded.</p></div>
+              <span class="rounded-full bg-[#D4F366] px-3 py-1.5 text-[10px] font-extrabold text-[#191926]">FREE + PRO</span>
+            </div>
+            <div id="study-guides-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+          </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><h4 id="library-heading" class="font-extrabold text-lg text-[#191926]">Discover books</h4><p id="library-status" class="text-xs text-gray-500 mt-1">Search the global catalogue or explore the subjects above.</p></div>
+            <div><h4 id="library-heading" class="font-extrabold text-lg text-[#191926]">Global book catalogue</h4><p id="library-status" class="text-xs text-gray-500 mt-1">Search Open Library for published books and editions.</p></div>
             <button onclick="showSavedOnlineBooks()" class="rounded-xl border border-gray-200 bg-white px-4 py-2 text-xs font-bold text-[#191926]">🔖 Saved books</button>
           </div>
           <div id="book-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
           <div id="library-more" class="hidden text-center"><button onclick="loadMoreOnlineBooks()" class="rounded-2xl border border-gray-200 bg-white px-6 py-3 text-sm font-bold">Load more books</button></div>
-          <p class="text-[10px] text-gray-400 leading-relaxed">Book information is provided by Open Library. Reading and borrowing availability depends on each book’s rights and access status. QUANTUMedu does not host these books.</p>
+          <p class="text-[10px] text-gray-400 leading-relaxed">Open Library provides third-party catalogue records. In-app reading is available only when the source lists a public full-text copy and supports embedding. Borrowing or publisher restrictions remain controlled by the source; QUANTUM Pro unlocks QUANTUMedu premium study guides, not third-party publisher licences.</p>
         </section>
 
         <!-- COURSES -->
@@ -378,6 +387,20 @@
     </div>
   </div>
 
+  <!-- GLOBAL BOOK READER: EMBEDDED INSIDE QUANTUMedu -->
+  <div id="online-reader-modal" class="fixed inset-0 bg-black/70 hidden items-center justify-center p-2 md:p-5 z-[60]">
+    <div class="bg-white w-full max-w-6xl rounded-3xl overflow-hidden flex flex-col h-[94vh]">
+      <div class="p-4 border-b flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0"><p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-500">QUANTUMedu Global Reader</p><h3 id="online-reader-title" class="font-extrabold text-base text-[#191926] truncate">Book reader</h3><p id="online-reader-author" class="text-xs text-gray-500"></p></div>
+        <button onclick="closeOnlineReader()" class="px-3 py-2 rounded-xl bg-red-100 text-red-600 text-xs font-extrabold">Close ✕</button>
+      </div>
+      <div class="flex-1 min-h-0 bg-gray-100">
+        <iframe id="online-reader-frame" title="Online book reader" class="w-full h-full border-0" loading="lazy" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <p class="px-4 py-2 text-[10px] text-gray-500 bg-white border-t">Reading is provided by the book’s source. Some titles may require a free Archive.org sign-in, borrowing, or may not support embedded reading. QUANTUMedu does not host third-party books.</p>
+    </div>
+  </div>
+
   <script>
     const PAYMENT_NUMBER = "255705149954";
     const BACKEND_PRO_URL = "";
@@ -405,10 +428,93 @@
         ]
       },
       {
-        id: "cs-301", title: "Python & AI Architecture", author: "Sarah Jenkins", category: "Computer Science", pages: "410 pages",
+        id: "cs-301", title: "Python & AI Architecture", author: "QUANTUMedu Learning Team", category: "Computer Science", pages: "410 pages", premium: true,
         chapters: [
           { title: "Ch. 1: Clean Python Data Structures", body: "<p>Lists, dictionaries, and generators power data pipelines and numerical workflows.</p>" },
           { title: "Ch. 2: Building AI Assistants", body: "<p>Effective AI apps combine structured prompts, context, and clear UI feedback.</p>" }
+        ]
+      },
+      {
+        id: "it-101", title: "Information Technology Fundamentals", author: "QUANTUMedu Learning Team", category: "Information Technology", pages: "Study guide", premium: false,
+        chapters: [
+          { title: "Ch. 1: Understanding Information Technology", body: "<p><strong>Information Technology (IT)</strong> is the use of computers, software, networks and digital systems to create, process, store, secure and share information.</p><h5 class='font-bold mt-4 mb-2'>Data and information</h5><p><strong>Data</strong> consists of raw facts such as numbers, names or dates. <strong>Information</strong> is data that has been organised and given meaning. For example, individual examination marks are data; a class performance report is information.</p><h5 class='font-bold mt-4 mb-2'>Main parts of an IT system</h5><ul class='list-disc pl-5 space-y-1'><li>Hardware: physical equipment such as computers, keyboards and servers.</li><li>Software: programs and operating systems that instruct hardware.</li><li>Data: facts processed by the system.</li><li>People: users, administrators and technical staff.</li><li>Processes: procedures that guide how work is performed.</li><li>Networks: connections that allow devices to exchange data.</li></ul>" },
+          { title: "Ch. 2: Uses, Benefits and Responsible IT", body: "<p>IT is used in education, health, banking, business, transport, government and communication. Learning platforms distribute lessons; hospital systems organise records; and banking systems process transactions.</p><h5 class='font-bold mt-4 mb-2'>Benefits</h5><ul class='list-disc pl-5 space-y-1'><li>Faster communication and access to information.</li><li>More accurate record keeping when systems are designed well.</li><li>Automation of repetitive tasks.</li><li>Collaboration across different locations.</li></ul><h5 class='font-bold mt-4 mb-2'>Responsible use</h5><p>Protect passwords, keep software updated, back up important files, respect copyright, verify information before sharing it and avoid exposing other people’s private data. IT systems should also be accessible and designed with users’ needs in mind.</p>" }
+        ]
+      },
+      {
+        id: "ps-101", title: "Problem-Solving & Computational Thinking", author: "QUANTUMedu Learning Team", category: "Problem-Solving", pages: "Study guide", premium: false,
+        chapters: [
+          { title: "Ch. 1: A Structured Problem-Solving Method", body: "<p>Problem-solving is a systematic process for moving from an existing situation to a desired result. Begin by defining the problem clearly rather than immediately choosing a solution.</p><ol class='list-decimal pl-5 space-y-1'><li>Identify the problem and the people affected.</li><li>Gather relevant facts and constraints.</li><li>Break a large problem into smaller parts (decomposition).</li><li>Identify patterns and remove irrelevant detail (abstraction).</li><li>Develop possible solutions and compare them.</li><li>Choose a solution, implement it and test the result.</li><li>Review feedback and improve the solution.</li></ol><p class='mt-3'>Example: If a library struggles to track borrowed books, first identify what information must be recorded, who uses it and what rules apply before designing a digital system.</p>" },
+          { title: "Ch. 2: Algorithms, Pseudocode and Flowcharts", body: `<p>An <strong>algorithm</strong> is a finite, ordered set of steps for solving a problem. A good algorithm is clear, has defined inputs and outputs, and eventually terminates.</p><h5 class='font-bold mt-4 mb-2'>Example pseudocode: find the larger of two values</h5><pre class='bg-gray-100 rounded-xl p-3 text-sm overflow-x-auto'>START
+INPUT A, B
+IF A &gt; B THEN
+  DISPLAY A
+ELSE
+  DISPLAY B
+END IF
+STOP</pre><p class='mt-3'>A flowchart represents steps visually. Common symbols include an oval for Start/End, a rectangle for a process, a parallelogram for input/output and a diamond for a decision.</p><p class='mt-3'>Test an algorithm with normal, boundary and unusual inputs. If a result is incorrect, trace each step, locate the cause and revise the logic.</p>` }
+        ]
+      },
+      {
+        id: "cf-101", title: "Fundamentals of Computer Systems", author: "QUANTUMedu Learning Team", category: "Computer Fundamentals", pages: "Study guide", premium: false,
+        chapters: [
+          { title: "Ch. 1: Computer Components", body: "<p>A computer is an electronic device that accepts input, processes data according to instructions, stores data and produces output.</p><h5 class='font-bold mt-4 mb-2'>The basic components</h5><ul class='list-disc pl-5 space-y-1'><li>CPU: executes instructions and coordinates system operations.</li><li>RAM: temporary working memory; its contents are normally lost when power is removed.</li><li>Storage: SSDs and hard drives retain files when the computer is off.</li><li>Input devices: keyboard, mouse, scanner and microphone.</li><li>Output devices: monitor, printer and speakers.</li><li>Motherboard: connects major internal components.</li></ul><p class='mt-3'>The CPU commonly includes an arithmetic logic unit, a control unit and fast internal registers.</p>" },
+          { title: "Ch. 2: Software, Operating Systems and Number Systems", body: "<p><strong>System software</strong> manages the computer and provides a platform for applications. An operating system manages memory, processes, files, devices and user accounts. <strong>Application software</strong> helps users perform tasks such as writing documents, browsing or editing images.</p><h5 class='font-bold mt-4 mb-2'>How computers represent data</h5><p>Digital computers represent information using binary digits (bits): 0 and 1. Eight bits form one byte. Text, images, audio and instructions are encoded into binary patterns.</p><p class='mt-3'>A computer system works best when hardware, software and users work together. Regular updates, safe handling and backups help maintain reliability.</p>" }
+        ]
+      },
+      {
+        id: "app-101", title: "Computer Applications", author: "QUANTUMedu Learning Team", category: "Computer Applications", pages: "Study guide", premium: false,
+        chapters: [
+          { title: "Ch. 1: Documents, Spreadsheets and Presentations", body: "<p>Computer applications are programs designed to help users complete tasks. Word processors create and format documents using headings, paragraphs, tables and page layouts.</p><p class='mt-3'>Spreadsheets organise information in rows and columns. A cell can contain text, a number or a formula. For example, <code>=SUM(B2:B8)</code> adds the values in cells B2 through B8. Charts help communicate patterns in data.</p><p class='mt-3'>Presentation software arranges information into slides. Effective slides use readable text, consistent formatting and visuals that support the message rather than distract from it.</p>" },
+          { title: "Ch. 2: Databases, Collaboration and File Management", body: "<p>Database applications store structured records and make it possible to search, update and report information. Collaboration tools allow people to share documents, communicate and work on projects.</p><p class='mt-3'>Organise files using meaningful names and folders. Use appropriate file formats, keep backup copies and check sharing permissions before sending a document. When working with spreadsheets, validate data and protect sensitive information.</p><p class='mt-3'>Choose an application based on the task, the users’ skills, compatibility, accessibility and data protection requirements.</p>" }
+        ]
+      },
+      {
+        id: "prog-101", title: "Programming Fundamentals", author: "QUANTUMedu Learning Team", category: "Programming", pages: "Study guide", premium: true,
+        chapters: [
+          { title: "Ch. 1: Variables, Data Types and Decisions", body: `<p>A program is a set of instructions that a computer executes. A variable is a named location used to refer to a value. Common data types include integers, decimal numbers, strings and Boolean values.</p><p class='mt-3'>An assignment stores a value in a variable. Operators perform arithmetic, comparisons and logical operations. Conditional statements allow a program to choose a path based on whether a condition is true or false.</p><pre class='bg-gray-100 rounded-xl p-3 text-sm overflow-x-auto'>score = 72
+if score &gt;= 50:
+    print("Pass")
+else:
+    print("Try again")</pre>" },
+          { title: "Ch. 2: Loops, Functions and Debugging", body: "<p>Loops repeat instructions. A <code>for</code> loop is useful when iterating through a collection or known sequence; a <code>while</code> loop repeats while a condition remains true.</p><p class='mt-3'>Functions group reusable instructions. They can accept parameters and return results. Breaking a program into small functions makes it easier to test and maintain.</p><p class='mt-3'>Debugging is the process of finding and correcting errors. Read error messages, reproduce the problem, inspect variable values and test one change at a time. Good programs use clear names, comments where useful and tests for important cases.</p>` }
+        ]
+      },
+      {
+        id: "db-101", title: "Database Management Systems", author: "QUANTUMedu Learning Team", category: "Databases", pages: "Study guide", premium: true,
+        chapters: [
+          { title: "Ch. 1: Tables, Keys and Relationships", body: "<p>A Database Management System (DBMS) is software used to define, create, store, retrieve and manage data. In a relational database, data is organised into tables containing rows and columns.</p><ul class='list-disc pl-5 space-y-1'><li>Primary key: uniquely identifies each row in a table.</li><li>Foreign key: refers to a key in another table and helps connect records.</li><li>One-to-one, one-to-many and many-to-many: common relationship types.</li></ul><p class='mt-3'>For example, a Student table can be related to an Enrolment table so that each enrolment record identifies the student taking a course.</p>" },
+          { title: "Ch. 2: SQL, Normalisation and Data Protection", body: `<p>SQL is a language used with relational databases. Common commands include <code>SELECT</code> to retrieve records, <code>INSERT</code> to add records, <code>UPDATE</code> to modify records and <code>DELETE</code> to remove records.</p><pre class='bg-gray-100 rounded-xl p-3 text-sm overflow-x-auto'>SELECT name, email
+FROM Students
+WHERE programme = 'IT';</pre><p class='mt-3'>Normalisation organises tables to reduce unnecessary duplication and update anomalies. Database security includes access control, strong authentication, backups, encryption where appropriate and careful handling of personal information.</p>` }
+        ]
+      },
+      {
+        id: "net-101", title: "Computer Networks", author: "QUANTUMedu Learning Team", category: "Computer Networks", pages: "Study guide", premium: true,
+        chapters: [
+          { title: "Ch. 1: Network Types and Devices", body: "<p>A computer network connects devices so they can communicate and share resources. A LAN covers a limited area such as an office or campus; a WAN connects networks over larger geographic areas.</p><p class='mt-3'>A switch connects devices within a local network. A router forwards traffic between networks. A wireless access point allows Wi-Fi devices to connect. Network design considers performance, reliability, security and cost.</p>" },
+          { title: "Ch. 2: IP Addresses, DNS and Protocols", body: "<p>An IP address identifies a device interface on an IP network. DNS translates human-readable domain names into IP addresses. Protocols define rules for communication: HTTP/HTTPS support web communication, while TCP and UDP provide transport services.</p><p class='mt-3'>Use secure Wi-Fi settings, update router firmware, protect network credentials and avoid sharing sensitive information over untrusted connections.</p>" }
+        ]
+      },
+      {
+        id: "web-101", title: "Web Development Basics", author: "QUANTUMedu Learning Team", category: "Web Development", pages: "Study guide", premium: true,
+        chapters: [
+          { title: "Ch. 1: HTML and CSS", body: "<p>HTML describes the structure and meaning of a web page. Elements such as headings, paragraphs, links, images, forms and navigation organise content.</p><p class='mt-3'>CSS controls presentation, including colours, spacing, typography and responsive layouts. A responsive page adapts to different screen sizes. Semantic HTML and sufficient colour contrast improve accessibility.</p>" },
+          { title: "Ch. 2: JavaScript and Publishing a Website", body: "<p>JavaScript adds behaviour to web pages. It can respond to user actions, validate forms, update content and communicate with web services. Keep code organised and validate input before using it.</p><p class='mt-3'>A website can be published using a hosting provider. Before publishing, test links, mobile layouts, forms, accessibility, loading speed and privacy settings. Never place private API secrets in public front-end code.</p>" }
+        ]
+      },
+      {
+        id: "os-101", title: "Operating Systems", author: "QUANTUMedu Learning Team", category: "Operating Systems", pages: "Study guide", premium: true,
+        chapters: [
+          { title: "Ch. 1: Roles of an Operating System", body: "<p>An operating system manages computer hardware and provides services for applications. Its responsibilities include process scheduling, memory management, file management, device management and user interfaces.</p><p class='mt-3'>A process is a program in execution. The operating system allocates resources and coordinates processes so that multiple tasks can share the computer.</p>" },
+          { title: "Ch. 2: Files, Users and System Reliability", body: "<p>File systems organise data into files and directories. Permissions determine which users can read, change or execute resources. User accounts help separate personal settings and access rights.</p><p class='mt-3'>System reliability is supported by updates, backups, monitoring, malware protection and safe shutdown procedures. Administrators should apply the principle of least privilege: give each account only the access needed for its tasks.</p>" }
+        ]
+      },
+      {
+        id: "cyber-101", title: "Cybersecurity Fundamentals", author: "QUANTUMedu Learning Team", category: "Cybersecurity", pages: "Study guide", premium: true,
+        chapters: [
+          { title: "Ch. 1: Security Principles and Common Risks", body: "<p>Cybersecurity protects systems, networks and information. The confidentiality, integrity and availability (CIA) triad is a common foundation: information should be accessible only to authorised people, remain accurate and be available when needed.</p><p class='mt-3'>Common risks include phishing, weak or reused passwords, unpatched software, accidental data exposure and unsafe downloads. Be cautious with unexpected messages and verify requests through trusted channels.</p>" },
+          { title: "Ch. 2: Safer Accounts and Devices", body: "<p>Use unique passwords, enable multi-factor authentication when available, install updates, lock devices when unattended and maintain backups. Share the minimum information needed and review app permissions.</p><p class='mt-3'>An incident response plan should explain how to report a suspected problem, protect affected accounts, preserve relevant information and restore normal operations. Security is an ongoing practice, not a one-time installation.</p>" }
         ]
       }
     ];
@@ -512,6 +618,7 @@
       document.getElementById('pro-meta-label').textContent = state.proRef
         ? `Plan: ${state.plan} • Ref: ${state.proRef} • Mixx: ${PAYMENT_NUMBER}`
         : `Plan: ${state.plan} • Verified via Backend Pro`;
+      if (typeof renderBooks === "function" && document.getElementById('study-guides-grid')) renderBooks(BOOKS);
     }
     function selectPlan(plan) {
       pendingPlan = plan;
@@ -699,7 +806,7 @@
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       if (id === 'library' && !onlineBooks.length) {
-        document.getElementById('library-search').value = librarySubject === 'All' ? 'Mathematics' : librarySubject;
+        document.getElementById('library-search').value = librarySubject === 'All' ? 'Information Technology' : librarySubject;
         searchOnlineLibrary(true);
       }
       toggleDrawer(false);
@@ -748,7 +855,7 @@
     let onlinePage = 1;
     let onlineQuery = "";
     let showingSavedOnlineBooks = false;
-    const LIBRARY_SUBJECTS = ["All", "Mathematics", "Physics", "Chemistry", "Computer Science", "Engineering", "Business"];
+    const LIBRARY_SUBJECTS = ["All", "Information Technology", "Problem-Solving", "Computer Fundamentals", "Computer Applications", "Programming", "Databases", "Computer Networks", "Web Development", "Operating Systems", "Cybersecurity", "Mathematics", "Physics", "Chemistry", "Computer Science", "Engineering", "Business"];
 
     function renderCategories() {
       const host = document.getElementById('category-filters');
@@ -765,11 +872,14 @@
     function escapeLibraryText(value) {
       return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
+    function encodeLibraryArg(value) {
+      return encodeURIComponent(String(value ?? '')).replace(/'/g, "%27");
+    }
     function getOpenLibraryCover(book, size = "M") {
       return book.cover_i ? `https://covers.openlibrary.org/b/id/${book.cover_i}-${size}.jpg` : "";
     }
     function isOnlineReadable(book) {
-      return book.ebook_access === "public" || (book.has_fulltext === true && Array.isArray(book.ia) && book.ia.length > 0);
+      return book.ebook_access === "public" && Array.isArray(book.ia) && book.ia.length > 0;
     }
     function onlineBookCard(book) {
       const key = book.key || book.id || "";
@@ -779,21 +889,27 @@
       const cover = getOpenLibraryCover(book);
       const saved = !!state.savedLibrary?.[key];
       const readable = isOnlineReadable(book);
-      const readUrl = readable && book.ia?.length ? `https://archive.org/details/${encodeURIComponent(book.ia[0])}` : `https://openlibrary.org${key}`;
+      const identifier = readable ? String(book.ia[0] || "") : "";
+      const safeIdentifier = /^[A-Za-z0-9._-]+$/.test(identifier);
+      const canOpen = readable && safeIdentifier;
+      const action = canOpen
+        ? `<button onclick="openOnlineReader('${encodeLibraryArg(identifier)}','${encodeLibraryArg(book.title || 'Untitled')}','${encodeLibraryArg((book.author_name || ['Unknown author']).slice(0,2).join(', '))}')" class="flex-1 text-center rounded-xl px-3 py-2.5 text-[11px] font-extrabold bg-[#191926] text-[#D4F366]">Read Inside QUANTUMedu</button>`
+        : `<button type="button" disabled class="flex-1 text-center rounded-xl px-3 py-2.5 text-[11px] font-extrabold bg-gray-100 text-gray-500 cursor-not-allowed">${book.ebook_access === 'borrowable' ? 'Borrowing may be required' : 'No in-app reader'}</button>`;
+      const status = canOpen ? 'Public full-text record · embedded reader available' : (book.ebook_access === 'borrowable' ? 'Borrowing or source sign-in may be required' : 'Catalogue record only · no confirmed free in-app text');
       return `<article class="bg-white rounded-3xl border border-gray-100 overflow-hidden flex flex-col shadow-sm">
         <div class="h-48 bg-[#F0F1F7] flex items-center justify-center p-3">
           ${cover ? `<img src="${cover}" alt="${title} cover" loading="lazy" class="h-full max-w-full object-contain rounded-lg" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')"><div class="hidden text-5xl">📘</div>` : `<div class="text-5xl">📘</div>`}
         </div>
         <div class="p-4 flex flex-col flex-1">
-          <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-500">Global catalogue</p>
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-500">Open Library catalogue</p>
           <h5 class="font-extrabold text-sm text-[#191926] mt-1 leading-snug">${title}</h5>
           <p class="text-xs text-gray-500 mt-2">By ${author}</p>
           <p class="text-[11px] text-gray-400 mt-1">First published: ${year} · ${book.edition_count || 1} edition(s)</p>
           <div class="mt-auto pt-4 flex gap-2">
-            <a href="${readUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center rounded-xl px-3 py-2.5 text-[11px] font-extrabold ${readable ? 'bg-[#191926] text-[#D4F366]' : 'bg-gray-100 text-gray-700'}">${readable ? 'Read Online' : 'View Details'}</a>
-            <button onclick="toggleSaveOnlineBook('${encodeURIComponent(key)}')" class="rounded-xl border border-gray-200 px-3 py-2.5 text-sm" title="Save book">${saved ? '🔖' : '＋'}</button>
+            ${action}
+            <button onclick="toggleSaveOnlineBook('${encodeLibraryArg(key)}')" class="rounded-xl border border-gray-200 px-3 py-2.5 text-sm" title="Save book">${saved ? '🔖' : '＋'}</button>
           </div>
-          <p class="text-[10px] mt-2 ${readable ? 'text-emerald-600' : 'text-gray-400'}">${readable ? 'Online text access listed' : 'Access may require borrowing or purchase'}</p>
+          <p class="text-[10px] mt-2 ${canOpen ? 'text-emerald-600' : 'text-gray-400'}">${status}</p>
         </div>
       </article>`;
     }
@@ -856,23 +972,49 @@
       }
     }
 
+    function openOnlineReader(encodedIdentifier, encodedTitle, encodedAuthor) {
+      const identifier = decodeURIComponent(encodedIdentifier || "");
+      if (!/^[A-Za-z0-9._-]+$/.test(identifier)) {
+        alert("This book does not have a valid embedded reader identifier.");
+        return;
+      }
+      document.getElementById('online-reader-title').textContent = decodeURIComponent(encodedTitle || "Book reader");
+      document.getElementById('online-reader-author').textContent = decodeURIComponent(encodedAuthor || "");
+      const frame = document.getElementById('online-reader-frame');
+      frame.src = `https://archive.org/embed/${encodeURIComponent(identifier)}`;
+      const modal = document.getElementById('online-reader-modal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function closeOnlineReader() {
+      const modal = document.getElementById('online-reader-modal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      document.getElementById('online-reader-frame').src = 'about:blank';
+    }
+
     function renderBooks(list) {
-      const grid = document.getElementById('book-grid');
+      const grid = document.getElementById('study-guides-grid');
       if (!grid) return;
       grid.innerHTML = list.map((b) => {
         const savedCh = state.progress[b.id] ?? 0;
         const pct = Math.round(((savedCh + 1) / b.chapters.length) * 100);
         const hasBookmark = !!state.bookmarks[b.id];
-        return `<div class="bg-white p-5 rounded-3xl border border-gray-100 flex flex-col justify-between"><div>
-          <div class="flex items-center justify-between gap-2"><p class="text-[11px] font-bold uppercase text-gray-400">${b.category}</p>${hasBookmark ? '<span class="text-[11px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">🔖 Saved</span>' : ''}</div>
-          <h4 class="font-extrabold text-base text-[#191926] mt-1">${b.title}</h4><p class="text-xs text-gray-500 mt-1">By ${b.author} • ${b.pages}</p>
-          <div class="mt-3"><div class="flex justify-between text-[11px] text-gray-500 mb-1"><span>Progress</span><span>${pct}%</span></div><div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden"><div class="bg-[#191926] h-full" style="width:${pct}%"></div></div></div>
-        </div><button onclick="openReader(${BOOKS.indexOf(b)})" class="mt-4 w-full py-2.5 rounded-2xl bg-[#191926] text-[#D4F366] text-xs font-bold">${savedCh > 0 ? 'Continue Reading' : 'Read Now'}</button></div>`;
+        const locked = !!b.premium && state.plan === "Free";
+        return `<article class="bg-[#F8F8FC] p-4 rounded-2xl border border-gray-100 flex flex-col justify-between"><div>
+          <div class="flex items-center justify-between gap-2"><p class="text-[10px] font-extrabold uppercase tracking-wide text-indigo-500">${escapeLibraryText(b.category)}</p>${locked ? '<span class="text-[10px] font-extrabold bg-[#191926] text-[#D4F366] px-2 py-1 rounded-full">🔒 PRO</span>' : hasBookmark ? '<span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-1 rounded-full">🔖 Saved</span>' : '<span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full">FREE</span>'}</div>
+          <h5 class="font-extrabold text-sm text-[#191926] mt-2">${escapeLibraryText(b.title)}</h5><p class="text-[11px] text-gray-500 mt-1">${escapeLibraryText(b.author)} · ${b.chapters.length} chapters</p>
+          <div class="mt-3"><div class="flex justify-between text-[10px] text-gray-500 mb-1"><span>Reading progress</span><span>${locked ? 'Locked' : pct + '%'}</span></div><div class="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden"><div class="bg-[#191926] h-full" style="width:${locked ? 0 : pct}%"></div></div></div>
+        </div><button onclick="openReader(${BOOKS.indexOf(b)})" class="mt-4 w-full py-2.5 rounded-xl ${locked ? 'bg-[#D4F366] text-[#191926]' : 'bg-[#191926] text-[#D4F366]'} text-[11px] font-extrabold">${locked ? 'Explore Pro to Unlock' : (savedCh > 0 ? 'Continue Reading' : 'Read Guide')}</button></article>`;
       }).join('');
     }
 
     function openReader(bookIdx) {
       currentBookIdx = bookIdx; const book = BOOKS[bookIdx];
+      if (!book) return;
+      if (book.premium && state.plan === "Free") {
+        openProModal();
+        document.getElementById('pro-backend-status').textContent = `“${book.title}” is a QUANTUM Pro study guide. Choose a Pro plan to unlock it.`;
+        return;
+      }
       currentChapterIdx = state.bookmarks[book.id] ?? state.progress[book.id] ?? 0;
       renderChapterView(); const m = document.getElementById('reader-modal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
@@ -969,6 +1111,7 @@
     }
 
     updateAuthUI(); updateProUI(); syncWhatsAppDisplay(); updateAiModeLabel(); renderCategories(); renderBooks(BOOKS); renderCourses(); renderChat(); renderQuizFilters(); renderQuiz(); updateQuizBestUI();
+    window.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeOnlineReader(); });
   </script>
 
   <script type="module">
