@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUANTUMedu — Premium Global Education Platform</title>
+  <link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./Icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./Icon-512.png">
+<link rel="apple-touch-icon" href="./Icon-192.png">
+<meta name="theme-color" content="#191926">
+<meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#191926" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #BFA8FF; }
+    .glass-shell { background: #F7F8FA; box-shadow: 0 25px 60px -15px rgba(25, 25, 38, 0.25); }
+    .sidebar { background: #191926; }
+    .lime-accent { background: #D4F366; color: #191926; }
+    .nav-item.active { background: #D4F366; color: #191926; font-weight: 700; }
+    .nav-item { color: #A0A0B2; transition: all 0.2s ease; }
+    .nav-item:hover:not(.active) { color: #FFFFFF; background: rgba(255,255,255,0.06); }
+    .dark-reader { background: #14141F !important; color: #E5E7EB !important; }
+    .dark-reader .reader-card { background: #1E1E2E !important; border-color: #2D2D42 !important; color: #F3F4F6 !important; }
+  
+/* QUANTUMedu visual redesign — CSS only; app logic remains unchanged */
+:root{--q-blue:#0755d9;--q-blue-deep:#0639a8;--q-ink:#10265c;--q-muted:#63718e}
+html{background:#edf4ff}
+body{background:linear-gradient(145deg,#073db7 0%,#1267e8 48%,#eaf2ff 48%,#f7faff 100%)!important;color:var(--q-ink);padding:12px!important}
+#auth-gate{border:1px solid rgba(255,255,255,.7)!important;border-radius:30px!important;box-shadow:0 24px 70px rgba(4,31,99,.25)!important}
+#auth-gate>div:first-child>div:first-child{background:linear-gradient(145deg,#0868ed,#0639a8)!important;color:white!important;box-shadow:0 8px 20px rgba(7,85,217,.24)}
+#auth-gate h1{color:#10265c!important}
+#auth-gate button[type=submit]{background:linear-gradient(100deg,#0868ed,#0648c8)!important;color:white!important;box-shadow:0 8px 18px rgba(7,85,217,.2)}
+.glass-shell{background:#f4f7ff!important;border:1px solid rgba(255,255,255,.75);border-radius:30px!important;box-shadow:0 28px 80px rgba(3,29,92,.28)!important;min-height:min(92vh,1000px)}
+.sidebar{background:linear-gradient(180deg,#0755d9 0%,#0639a8 100%)!important;color:white}
+.sidebar .lime-accent,.lime-accent{background:#fff!important;color:#0755d9!important}
+.sidebar .nav-item{color:rgba(255,255,255,.82)!important}
+.sidebar .nav-item.active{background:#fff!important;color:#0755d9!important;box-shadow:0 7px 18px rgba(0,24,91,.16)}
+.sidebar .nav-item:hover:not(.active){color:white!important;background:rgba(255,255,255,.13)!important}
+.sidebar #pro-card-btn{background:#0739a8!important;color:#fff!important}
+main{background:linear-gradient(180deg,#f4f7ff 0%,#fff 55%,#f6f9ff 100%)}
+#page-title{color:#10265c!important}#page-subtitle{color:#63718e!important}
+#user-avatar{background:linear-gradient(145deg,#0b72f0,#0639a8)!important;color:white!important;box-shadow:0 5px 14px rgba(7,85,217,.2)}
+#auth-header-btn{background:#0755d9!important;color:white!important}
+#tab-dashboard> .grid>div,#tab-dashboard>div.bg-white,#tab-dashboard .bg-white{border:1px solid #e5edff!important;border-radius:23px!important;box-shadow:0 8px 24px rgba(20,63,135,.06)!important}
+#tab-dashboard>.grid>div{position:relative;overflow:hidden;padding:22px!important}
+#tab-dashboard>.grid>div h4{color:#10265c!important}
+#pro-vault-banner{background:linear-gradient(110deg,#0755d9,#0639a8)!important;border-radius:23px!important}
+#tab-library>div:first-child{background:linear-gradient(115deg,#0755d9,#0639a8)!important;border-radius:25px!important;box-shadow:0 12px 28px rgba(7,85,217,.16)}
+#tab-library .bg-white{border-color:#e5edff!important;box-shadow:0 8px 24px rgba(20,63,135,.05)}
+input,textarea,select{border-color:#dce6fb!important}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(7,85,217,.18)!important;border-color:#0755d9!important}
+button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:active{transform:scale(.98)}
+@media(max-width:1023px){
+ body{display:block!important;padding:0!important;background:#edf4ff!important}
+ .glass-shell{min-height:100dvh!important;width:100%!important;max-width:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+ main{padding:18px 15px 28px!important;overflow-x:hidden}
+ main>div>header{background:linear-gradient(110deg,#0755d9,#0639a8);margin:-18px -15px 22px!important;padding:18px 15px 20px!important;border-radius:0 0 24px 24px;color:white}
+ main>div>header #page-title,main>div>header #page-subtitle{color:white!important}
+ main>div>header button.lg\\:hidden{background:rgba(255,255,255,.16)!important;color:white!important;border:1px solid rgba(255,255,255,.2)}
+ main>div>header #auth-header-btn{background:white!important;color:#0755d9!important}
+ main>div>header #user-avatar{background:white!important;color:#0755d9!important}
+ #tab-dashboard>.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+ #tab-dashboard>.grid>div{padding:13px 10px!important;min-width:0;border-radius:19px!important}
+ #tab-dashboard>.grid>div h4{font-size:11px!important;line-height:1.35}
+ #tab-dashboard>.grid>div p{font-size:11px!important;line-height:1.35}
+ #tab-dashboard>div.bg-white{padding:18px!important}
+ #sidebar{box-shadow:15px 0 45px rgba(3,25,80,.24)}
+}
+@media(max-width:420px){#page-title{font-size:20px!important}#page-subtitle{font-size:12px!important}#tab-dashboard>.grid>div{padding:11px 8px!important}}
+
+
+/* Live blue welcome wallpaper — decorative only, no app logic changes */
+@keyframes quantumBlueFlow {
+  0%   { background-position: 0% 50%, 100% 0%, 0% 0%; }
+  50%  { background-position: 100% 50%, 0% 100%, 100% 100%; }
+  100% { background-position: 0% 50%, 100% 0%, 0% 0%; }
+}
+@keyframes quantumGlowDrift {
+  0%,100% { transform: translate3d(-2%,0,0) scale(1); opacity:.48; }
+  50% { transform: translate3d(3%,2%,0) scale(1.12); opacity:.78; }
+}
+@keyframes quantumShimmer {
+  0% { transform: translateX(-130%) rotate(12deg); opacity:0; }
+  18% { opacity:.22; }
+  55% { opacity:.12; }
+  100% { transform: translateX(230%) rotate(12deg); opacity:0; }
+}
+main>div>header {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:26px;
+  padding:22px 24px;
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(67,157,255,.62),transparent 42%),
+    radial-gradient(ellipse at 88% 82%,rgba(20,190,255,.36),transparent 38%),
+    linear-gradient(120deg,#0643b8 0%,#0755d9 48%,#07369e 100%) !important;
+  background-size:180% 180%,180% 180%,220% 220%;
+  animation:quantumBlueFlow 18s ease-in-out infinite;
+  box-shadow:0 16px 38px rgba(5,62,164,.22);
+}
+main>div>header::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:-35%;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 40%,rgba(255,255,255,.18) 0 2px,transparent 3px),
+    radial-gradient(circle at 74% 24%,rgba(255,255,255,.16) 0 3px,transparent 4px),
+    radial-gradient(circle at 62% 78%,rgba(255,255,255,.13) 0 2px,transparent 3px),
+    radial-gradient(ellipse at 72% 35%,rgba(89,183,255,.26),transparent 34%);
+  background-size:170px 150px,230px 190px,190px 170px,100% 100%;
+  animation:quantumGlowDrift 12s ease-in-out infinite;
+}
+main>div>header::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:-45%;
+  bottom:-45%;
+  left:0;
+  width:34%;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+  filter:blur(8px);
+  animation:quantumShimmer 11s ease-in-out infinite;
+}
+main>div>header>* { position:relative; z-index:1; }
+main>div>header #page-title,
+main>div>header #page-subtitle { color:#fff !important; text-shadow:0 1px 8px rgba(0,24,90,.16); }
+main>div>header #global-search {
+  background:rgba(255,255,255,.96)!important;
+  border:1px solid rgba(255,255,255,.7)!important;
+  box-shadow:0 6px 18px rgba(0,28,94,.12)!important;
+}
+main>div>header #auth-header-btn,
+main>div>header #logout-header-btn,
+main>div>header #user-avatar {
+  background:rgba(255,255,255,.96)!important;
+  color:#0755d9!important;
+  border:1px solid rgba(255,255,255,.75)!important;
+}
+main>div>header button.lg\\:hidden {
+  background:rgba(5,25,75,.82)!important;
+  color:#d4f366!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+}
+@media(max-width:1023px) {
+  main>div>header {
+    margin:-18px -15px 22px!important;
+    padding:22px 15px 24px!important;
+    border-radius:0 0 28px 28px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  main>div>header,main>div>header::before,main>div>header::after {
+    animation:none!important;
+  }
+}
+
+
+/* HIGH-VISIBILITY QUANTUMedu animated hero wallpaper */
+@keyframes qHeroGradient {
+  0% { background-position: 0% 50%, 100% 0%, 0% 100%; }
+  50% { background-position: 100% 50%, 0% 100%, 100% 0%; }
+  100% { background-position: 0% 50%, 100% 0%, 0% 100%; }
+}
+@keyframes qOrbOne {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(42px,22px) scale(1.22); }
+}
+@keyframes qOrbTwo {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(-36px,-28px) scale(1.18); }
+}
+@keyframes qWaveMove {
+  0% { transform: translateX(-12%) translateY(0) rotate(-5deg); }
+  50% { transform: translateX(8%) translateY(-13px) rotate(3deg); }
+  100% { transform: translateX(-12%) translateY(0) rotate(-5deg); }
+}
+@keyframes qHeroShine {
+  0% { transform: translateX(-160%) skewX(-18deg); }
+  100% { transform: translateX(420%) skewX(-18deg); }
+}
+@keyframes qBubbleFloat {
+  0%,100% { transform: translateY(12px); }
+  50% { transform: translateY(-22px); }
+}
+/* Target the actual welcome header reliably */
+main header:has(#page-title) {
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border-radius:30px!important;
+  padding:26px!important;
+  min-height:190px;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(75,183,255,.95) 0%,rgba(75,183,255,0) 34%),
+    radial-gradient(ellipse at 88% 78%,rgba(0,224,255,.72) 0%,rgba(0,224,255,0) 38%),
+    linear-gradient(115deg,#032c91 0%,#0755df 42%,#087be9 68%,#062f9e 100%)!important;
+  background-size:190% 190%,180% 180%,220% 220%!important;
+  animation:qHeroGradient 10s ease-in-out infinite!important;
+  box-shadow:0 18px 42px rgba(0,53,164,.34)!important;
+}
+main header:has(#page-title)::before {
+  content:""!important;
+  position:absolute!important;
+  inset:-24%!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(circle at 18% 28%,rgba(255,255,255,.35) 0 5px,transparent 7px),
+    radial-gradient(circle at 35% 72%,rgba(255,255,255,.2) 0 8px,transparent 10px),
+    radial-gradient(circle at 72% 22%,rgba(255,255,255,.3) 0 4px,transparent 6px),
+    radial-gradient(circle at 84% 65%,rgba(255,255,255,.22) 0 7px,transparent 9px),
+    radial-gradient(ellipse at 20% 70%,rgba(50,188,255,.62),transparent 36%),
+    radial-gradient(ellipse at 78% 35%,rgba(91,125,255,.55),transparent 34%)!important;
+  background-size:170px 150px,220px 190px,190px 170px,240px 200px,100% 100%,100% 100%!important;
+  animation:qOrbOne 8s ease-in-out infinite!important;
+}
+main header:has(#page-title)::after {
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  left:-12%!important;
+  right:-12%!important;
+  bottom:-72px!important;
+  height:145px!important;
+  border-radius:50% 50% 0 0!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(130,220,255,.9),rgba(31,133,255,.52) 48%,rgba(6,62,174,0) 73%)!important;
+  border-top:3px solid rgba(190,238,255,.55)!important;
+  box-shadow:0 -12px 32px rgba(81,190,255,.25)!important;
+  animation:qWaveMove 7s ease-in-out infinite!important;
+}
+main header:has(#page-title) > * {
+  position:relative!important;
+  z-index:2!important;
+}
+main header:has(#page-title) #page-title,
+main header:has(#page-title) #page-subtitle {
+  color:#fff!important;
+  text-shadow:0 2px 12px rgba(0,20,80,.35)!important;
+}
+main header:has(#page-title) #global-search {
+  background:rgba(255,255,255,.98)!important;
+  border:2px solid rgba(255,255,255,.75)!important;
+  box-shadow:0 8px 24px rgba(0,20,80,.24)!important;
+}
+main header:has(#page-title) #auth-header-btn,
+main header:has(#page-title) #logout-header-btn,
+main header:has(#page-title) #user-avatar {
+  background:#fff!important;
+  color:#0649c4!important;
+  border:2px solid rgba(255,255,255,.85)!important;
+  box-shadow:0 7px 20px rgba(0,20,80,.2)!important;
+}
+main header:has(#page-title) button.lg\\:hidden {
+  background:#10182d!important;
+  color:#d4f366!important;
+  border:2px solid rgba(255,255,255,.18)!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.25)!important;
+}
+@media(max-width:1023px) {
+  main header:has(#page-title) {
+    margin:-18px -15px 22px!important;
+    padding:25px 15px 30px!important;
+    min-height:205px;
+    border-radius:0 0 32px 32px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  main header:has(#page-title),
+  main header:has(#page-title)::before,
+  main header:has(#page-title)::after { animation:none!important; }
+}
+
+</style>
+</head>
+<body class="min-h-screen p-2 md:p-6 flex items-center justify-center">
+  <!-- SKRINI YA KWANZA: LOGIN & REGISTER GATE -->
+  <div id="auth-gate" class="w-full max-w-md bg-white rounded-3xl p-7 shadow-xl space-y-5">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl lime-accent flex items-center justify-center font-extrabold text-xl">Q</div>
+      <div>
+        <h1 class="font-extrabold text-xl text-[#191926] leading-none">QUANTUM<span class="text-[#191926]">edu</span></h1>
+        <p class="text-xs text-gray-500 mt-1">Ingia au jisajili na uthibitishe email yako kwanza</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2 bg-gray-100 p-1 rounded-2xl text-xs font-bold">
+      <button type="button" id="gate-tab-login" onclick="setAuthMode('login')" class="py-2 rounded-xl bg-[#191926] text-[#D4F366]">Login</button>
+      <button type="button" id="gate-tab-register" onclick="setAuthMode('register')" class="py-2 rounded-xl text-gray-700">Register</button>
+    </div>
+
+    <form onsubmit="submitAuth(event)" class="space-y-3">
+      <div id="gate-name-wrap" class="hidden">
+        <label for="gate-name" class="block text-xs font-bold text-[#191926] mb-1">Full Name</label>
+        <input id="gate-name" type="text" placeholder="Mfano: Amina Hassan" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+      </div>
+      <div>
+        <label for="gate-email" class="block text-xs font-bold text-[#191926] mb-1">Email Address</label>
+        <input id="gate-email" type="email" required placeholder="mwanafunzi@email.com" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+      </div>
+      <div>
+        <label for="gate-password" class="block text-xs font-bold text-[#191926] mb-1">Password</label>
+        <input id="gate-password" type="password" required minlength="6" placeholder="Angalau herufi 6" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+      </div>
+      <p id="gate-status" class="text-xs font-semibold text-emerald-700"></p>
+      <p id="gate-error" class="text-xs font-semibold text-red-600"></p>
+      <button id="gate-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-[#191926] text-[#D4F366] text-sm font-bold">Login</button>
+    </form>
+
+    <p class="text-[11px] text-center text-gray-400">© 2026 <strong class="text-[#191926]">Abuumaths</strong> — QUANTUMedu</p>
+  </div>
+
+  <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 bg-black/50 hidden z-30 lg:hidden"></div>
+
+  <div class="glass-shell hidden w-full max-w-[1440px] rounded-[28px] overflow-hidden flex-col lg:flex-row min-h-[88vh] relative">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar fixed lg:static inset-y-0 left-0 z-40 w-[260px] lg:w-[250px] p-5 flex flex-col justify-between shrink-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div>
+        <div class="flex items-center justify-between px-2 mb-8">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl lime-accent flex items-center justify-center font-extrabold text-xl">Q</div>
+            <div>
+              <h1 class="text-white font-extrabold text-lg tracking-tight leading-none">QUANTUM<span class="text-[#D4F366]">edu</span></h1>
+              <p class="text-[11px] text-gray-400 mt-1">Global Learning Hub</p>
+            </div>
+          </div>
+          <button onclick="toggleDrawer(false)" class="lg:hidden text-gray-400 hover:text-white text-lg px-2">✕</button>
+        </div>
+        <nav class="space-y-2" id="nav-menu">
+          <button onclick="switchTab('dashboard', this)" class="nav-item active w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm">📊 Dashboard</button>
+          <button onclick="switchTab('library', this)" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm">📚 Online Library</button>
+          <button onclick="switchTab('courses', this)" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm">🎓 Courses</button>
+          <button onclick="switchTab('tutor', this)" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm">🤖 AI Tutor</button>
+          <button onclick="switchTab('quiz', this)" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm">📝 Quiz & Tests</button>
+        </nav>
+      </div>
+
+      <div class="mt-8">
+        <div class="bg-[#D4F366] rounded-3xl p-4 text-[#191926] mb-4">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-bold uppercase tracking-wider opacity-75">QUANTUM Pro</p>
+            <span id="pro-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#191926] text-[#D4F366]">FREE</span>
+          </div>
+          <h3 id="pro-card-title" class="font-extrabold text-base mt-1 leading-snug">Unlock 5,000+ eBooks & AI Tools</h3>
+          <button onclick="openProModal()" id="pro-card-btn" class="mt-3 w-full py-2 bg-[#191926] text-white rounded-xl text-xs font-bold">Explore Pro</button>
+        </div>
+        <p class="text-[11px] text-center text-gray-500">© 2026 <span class="text-[#D4F366] font-semibold">Abuumaths</span></p>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="flex-1 p-5 md:p-8 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+          <div class="flex items-center gap-3">
+            <button onclick="toggleDrawer(true)" class="lg:hidden w-10 h-10 rounded-2xl bg-[#191926] text-[#D4F366] flex items-center justify-center text-lg font-bold">☰</button>
+            <div>
+              <h2 class="text-2xl md:text-3xl font-extrabold text-[#191926]" id="page-title">Welcome back, Scholar 👋</h2>
+              <p class="text-sm text-gray-500 mt-1" id="page-subtitle">Here is your global learning overview for today.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <input type="text" id="global-search" onkeyup="handleGlobalSearch()" placeholder="Search books, courses, lessons..." class="bg-white border border-gray-200 rounded-full px-4 py-2.5 text-sm w-48 md:w-64 shadow-sm" />
+            <button onclick="openAuthModal()" id="auth-header-btn" class="px-4 py-2.5 rounded-full bg-[#191926] text-[#D4F366] text-xs font-bold shrink-0">Account</button>
+            <button onclick="logoutUser()" id="logout-header-btn" class="hidden px-3 py-2.5 rounded-full bg-white border border-gray-200 text-xs font-bold text-gray-700 shrink-0">Logout</button>
+            <div id="user-avatar" class="w-10 h-10 rounded-full bg-[#191926] text-[#D4F366] font-bold flex items-center justify-center shrink-0">AM</div>
+          </div>
+        </header>
+
+        <div id="global-search-results" class="hidden mb-6 bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-3"></div>
+
+        <!-- DASHBOARD -->
+        <section id="tab-dashboard" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100">
+              <h4 class="font-bold text-sm text-[#191926]">📐 Quantum Calculus</h4>
+              <p class="text-xs text-gray-500 mt-1" id="dash-calc-progress">Loading progress...</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100">
+              <h4 class="font-bold text-sm text-[#191926]">⚡ Modern Physics</h4>
+              <p class="text-xs text-gray-500 mt-1" id="dash-phys-progress">Loading progress...</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100">
+              <h4 class="font-bold text-sm text-[#191926]">🏆 Best Quiz Score</h4>
+              <p class="text-xs text-gray-500 mt-1" id="dash-quiz-best">No attempts yet</p>
+            </div>
+          </div>
+
+          <div id="pro-vault-banner" class="hidden bg-[#191926] text-white p-5 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase text-[#D4F366]">QUANTUM Pro Vault Unlocked</p>
+              <p class="text-sm text-gray-300 mt-0.5" id="pro-meta-label">Export all your saved study notes or manage your Pro plan.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="exportNotes()" class="px-4 py-2 rounded-xl bg-[#D4F366] text-[#191926] text-xs font-bold">⬇ Export Notes</button>
+              <button onclick="openProModal()" class="px-4 py-2 rounded-xl bg-white/10 text-white text-xs font-bold">Manage Plan</button>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-lg text-[#191926]">Hours Activity</h3>
+              <span class="text-xs bg-gray-100 px-3 py-1 rounded-full font-semibold text-gray-600">Weekly</span>
+            </div>
+            <div class="flex items-end justify-between h-40 gap-2 px-2">
+              <div class="w-6 bg-[#191926] rounded-full h-20"></div>
+              <div class="w-6 bg-[#191926] rounded-full h-28"></div>
+              <div class="w-6 bg-[#D4F366] rounded-full h-36"></div>
+              <div class="w-6 bg-[#191926] rounded-full h-16"></div>
+              <div class="w-6 bg-[#191926] rounded-full h-24"></div>
+              <div class="w-6 bg-[#191926] rounded-full h-14"></div>
+              <div class="w-6 bg-[#191926] rounded-full h-24"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- GLOBAL ONLINE LIBRARY -->
+        <section id="tab-library" class="hidden space-y-5">
+          <div class="rounded-3xl bg-[#191926] text-white p-5 md:p-7">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div><p class="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#D4F366]">QUANTUMedu Knowledge Hub</p>
+              <h3 class="text-2xl md:text-3xl font-extrabold mt-2">Explore the Global Library</h3>
+              <p class="text-sm text-gray-300 mt-2 max-w-2xl">Search millions of book records from Open Library by title, author or subject.</p></div>
+              <span class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold">🌍 Open Library</span>
+            </div>
+            <div class="mt-5 flex flex-col sm:flex-row gap-2">
+              <input id="library-search" type="search" placeholder="Search books, authors, subjects..." class="min-w-0 flex-1 rounded-2xl bg-white text-[#191926] px-4 py-3 text-sm outline-none" onkeydown="if(event.key==='Enter') searchOnlineLibrary()">
+              <button onclick="searchOnlineLibrary()" class="rounded-2xl bg-[#D4F366] text-[#191926] px-6 py-3 text-sm font-extrabold">Search Library</button>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-4" id="category-filters"></div>
+          </div>
+          <div class="rounded-3xl bg-white border border-gray-100 p-5 md:p-6 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div><p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-indigo-500">Made for QUANTUMedu learners</p>
+              <h4 class="font-extrabold text-lg text-[#191926] mt-1">QUANTUMedu Study Guides</h4>
+              <p class="text-xs text-gray-500 mt-1">Original learning guides. Read them directly inside QUANTUMedu, even when using the app offline after they have loaded.</p></div>
+              <span class="rounded-full bg-[#D4F366] px-3 py-1.5 text-[10px] font-extrabold text-[#191926]">FREE + PRO</span>
+            </div>
+            <div id="study-guides-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div><h4 id="library-heading" class="font-extrabold text-lg text-[#191926]">Global book catalogue</h4><p id="library-status" class="text-xs text-gray-500 mt-1">Search Open Library for published books and editions.</p></div>
+            <button onclick="showSavedOnlineBooks()" class="rounded-xl border border-gray-200 bg-white px-4 py-2 text-xs font-bold text-[#191926]">🔖 Saved books</button>
+          </div>
+          <div id="book-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+          <div id="library-more" class="hidden text-center"><button onclick="loadMoreOnlineBooks()" class="rounded-2xl border border-gray-200 bg-white px-6 py-3 text-sm font-bold">Load more books</button></div>
+          <p class="text-[10px] text-gray-400 leading-relaxed">Open Library provides third-party catalogue records. In-app reading is available only when the source lists a public full-text copy and supports embedding. Borrowing or publisher restrictions remain controlled by the source; QUANTUM Pro unlocks QUANTUMedu premium study guides, not third-party publisher licences.</p>
+        </section>
+
+        <!-- COURSES -->
+        <section id="tab-courses" class="hidden space-y-5">
+          <div id="courses-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- AI TUTOR -->
+        <section id="tab-tutor" class="hidden">
+          <div class="bg-white rounded-3xl border border-gray-100 flex flex-col h-[540px] overflow-hidden shadow-sm">
+            <div class="bg-[#191926] text-white p-4 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-bold text-sm">🤖 QUANTUM AI Tutor</p>
+                <p id="ai-mode-label" class="text-[11px] text-[#D4F366]">Mode: Offline Math & Science Solver</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="openApiKeyModal()" class="text-xs px-3 py-1 rounded-full bg-[#D4F366] text-[#191926] font-bold">⚙️ API Key</button>
+                <button onclick="clearChat()" class="text-xs px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-gray-200">Clear</button>
+              </div>
+            </div>
+            <div class="px-4 py-2.5 bg-gray-50 border-b flex flex-wrap gap-2">
+              <button onclick="usePrompt('derivative of x^4')" class="text-xs px-3 py-1 rounded-full bg-white border border-gray-200 font-semibold">📐 d/dx(x⁴)</button>
+              <button onclick="usePrompt('integral of x^2')" class="text-xs px-3 py-1 rounded-full bg-white border border-gray-200 font-semibold">∫ ∫x² dx</button>
+              <button onclick="usePrompt('solve 2x + 6 = 0')" class="text-xs px-3 py-1 rounded-full bg-white border border-gray-200 font-semibold">🧮 Linear eq</button>
+              <button onclick="usePrompt('quadratic x^2 - 5x + 6 = 0')" class="text-xs px-3 py-1 rounded-full bg-white border border-gray-200 font-semibold">📊 Quadratic</button>
+            </div>
+            <div id="chat-messages" class="flex-1 p-4 space-y-3 overflow-y-auto bg-gray-50"></div>
+            <form onsubmit="sendMessage(event)" class="p-3 bg-white border-t flex gap-2">
+              <input id="chat-input" type="text" placeholder="Ask anything or type: derivative of x^3, solve 2x+6=0..." class="flex-1 bg-gray-100 rounded-full px-4 py-2.5 text-sm" required />
+              <button id="send-btn" class="px-5 py-2.5 rounded-full bg-[#191926] text-[#D4F366] font-bold text-sm">Send</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- QUIZ -->
+        <section id="tab-quiz" class="hidden space-y-4">
+          <div class="bg-white p-6 rounded-3xl border border-gray-100 max-w-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="font-extrabold text-lg text-[#191926]">Global Mastery Quiz</h3>
+                <p class="text-xs text-gray-500" id="quiz-best-badge">Best Score: —</p>
+              </div>
+              <div class="flex flex-wrap gap-2" id="quiz-topic-filters"></div>
+            </div>
+            <div id="quiz-container" class="space-y-4"></div>
+            <button onclick="gradeQuiz()" class="mt-5 px-5 py-2.5 rounded-full bg-[#191926] text-[#D4F366] font-bold text-sm">Submit & Explain</button>
+            <div id="quiz-result" class="mt-4 text-sm space-y-2"></div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="mt-10 pt-4 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
+        <p>© 2026 <strong class="text-[#191926]">Abuumaths</strong> — QUANTUMedu Global Platform. All rights reserved.</p>
+        <p>Built for Worldwide Learners 🌍</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- AUTH MODAL (KWA KUANGALIA AKAUNTI Ukiwa NDANI) -->
+  <div id="auth-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-lg text-[#191926]">Student Account</h3>
+        <button onclick="closeAuthModal()" class="text-sm font-bold text-gray-500">✕</button>
+      </div>
+      <div class="bg-gray-50 rounded-2xl p-4 text-xs space-y-1.5">
+        <p><strong>Name:</strong> <span id="modal-user-name">—</span></p>
+        <p><strong>Email:</strong> <span id="modal-user-email">—</span></p>
+        <p><strong>Student ID:</strong> <span id="modal-user-id">—</span></p>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeAuthModal()" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold">Close</button>
+        <button onclick="closeAuthModal(); logoutUser();" class="px-4 py-2 rounded-xl bg-[#191926] text-[#D4F366] text-xs font-bold">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRO MODAL: TZS + MIXX BY YAS + WHATSAPP + BACKEND PRO -->
+  <div id="pro-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white w-full max-w-lg rounded-3xl p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-lg text-[#191926]">QUANTUM Pro Subscription (TZS)</h3>
+        <button onclick="closeProModal()" class="text-sm font-bold text-gray-500">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button id="plan-btn-Free" onclick="selectPlan('Free')" class="p-3 rounded-2xl border text-left">
+          <p class="text-[10px] font-bold text-gray-400">FREE</p>
+          <p class="text-sm font-extrabold text-[#191926]">TZS 0</p>
+          <p class="text-[11px] text-gray-500">Core books & solver</p>
+        </button>
+        <button id="plan-btn-Pro Monthly" onclick="selectPlan('Pro Monthly')" class="p-3 rounded-2xl border-2 border-[#191926] bg-[#D4F366]/30 text-left">
+          <p class="text-[10px] font-bold text-[#191926]">PRO MONTHLY</p>
+          <p class="text-sm font-extrabold text-[#191926]">TZS 20,000/mo</p>
+          <p class="text-[11px] text-gray-700">Notes export + vault</p>
+        </button>
+        <button id="plan-btn-Lifetime" onclick="selectPlan('Lifetime')" class="p-3 rounded-2xl border text-left">
+          <p class="text-[10px] font-bold text-gray-400">LIFETIME</p>
+          <p class="text-sm font-extrabold text-[#191926]">TZS 100,000</p>
+          <p class="text-[11px] text-gray-500">All vaults + updates</p>
+        </button>
+      </div>
+
+      <div class="bg-[#191926] text-white rounded-2xl p-4 space-y-2 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-[#D4F366] uppercase">Mixx by Yas Payment</span>
+          <button onclick="copyPayNumber()" class="px-2.5 py-1 rounded-lg bg-[#D4F366] text-[#191926] font-bold">Copy Number</button>
+        </div>
+        <p class="text-sm font-extrabold tracking-wide">255705149954</p>
+        <p class="text-gray-300">Recipient: <strong>Abuumaths / QUANTUMedu</strong></p>
+        <p class="text-gray-300">Account: <strong id="pro-account-label">Hajaingia</strong></p>
+        <p class="text-gray-300">Selected Plan: <strong id="selected-plan-label" class="text-white">Pro Monthly (TZS 20,000/mo)</strong></p>
+        <p class="text-gray-300">WhatsApp Verification: <strong id="wa-display-label">Weka namba kamili chini</strong></p>
+        <p id="copy-status" class="text-[11px] text-[#D4F366] font-semibold"></p>
+      </div>
+
+      <div class="space-y-2.5">
+        <label for="pro-wa-input" class="block text-xs font-bold text-[#191926]">Namba Kamili ya WhatsApp (tarakimu 12+, mfano 255...)</label>
+        <input id="pro-wa-input" type="tel" oninput="updateWhatsAppNumber()" placeholder="255..." class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+
+        <label for="pro-ref-input" class="block text-xs font-bold text-[#191926]">Transaction / Reference ID (Baada ya kulipa Mixx by Yas)</label>
+        <input id="pro-ref-input" type="text" placeholder="Weka Reference ID ya SMS yako" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+
+        <p id="pro-backend-status" class="text-xs font-semibold text-gray-600"></p>
+        <p id="pro-error" class="text-xs font-semibold text-red-600"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button onclick="setPlan('Free')" class="px-3.5 py-2 rounded-xl bg-gray-100 text-xs font-bold text-gray-700">Switch to Free</button>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="checkProFromBackend()" class="px-3.5 py-2 rounded-xl bg-[#191926] text-[#D4F366] text-xs font-bold">Check Pro Status (Backend)</button>
+          <button onclick="sendWhatsAppProof()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Send Proof on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GEMINI API KEY MODAL -->
+  <div id="apikey-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-lg text-[#191926]">Gemini API Key</h3>
+        <button onclick="closeApiKeyModal()" class="text-sm font-bold text-gray-500">✕</button>
+      </div>
+      <p class="text-xs text-gray-500">Saved only in your browser's <code>localStorage</code>. Leave blank to use Offline Math & Science Solver.</p>
+      <input id="gemini-key-input" type="password" placeholder="AIza..." class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm" />
+      <div class="flex justify-end gap-2">
+        <button onclick="clearApiKey()" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold">Use Offline Mode</button>
+        <button onclick="saveApiKey()" class="px-4 py-2 rounded-xl bg-[#191926] text-[#D4F366] text-xs font-bold">Save Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-APP EBOOK READER -->
+  <div id="reader-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-3 md:p-5 z-50">
+    <div id="reader-box" class="bg-white w-full max-w-4xl rounded-3xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="p-4 border-b flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 id="reader-title" class="font-extrabold text-base"></h3>
+          <p id="reader-author" class="text-xs text-gray-500"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="toggleBookmark()" id="bookmark-btn" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">🔖 Bookmark</button>
+          <button onclick="changeFont(-2)" class="px-2.5 py-1.5 rounded-lg bg-gray-100 text-xs font-bold">A-</button>
+          <button onclick="changeFont(2)" class="px-2.5 py-1.5 rounded-lg bg-gray-100 text-xs font-bold">A+</button>
+          <button onclick="toggleDarkReader()" class="px-2.5 py-1.5 rounded-lg bg-[#191926] text-[#D4F366] text-xs font-bold">🌙</button>
+          <button onclick="closeReader()" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-600 text-xs font-bold">✕</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 flex-1 overflow-hidden">
+        <div class="border-r p-3 space-y-1.5 overflow-y-auto bg-gray-50/70" id="chapter-list"></div>
+        <div class="md:col-span-3 flex flex-col overflow-y-auto">
+          <div id="reader-content" class="reader-card p-6 md:p-8 flex-1 text-base leading-relaxed"></div>
+          <div class="p-4 border-t bg-gray-50 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="reader-note" class="text-xs font-bold text-gray-700">📝 Personal Study Note (Saved automatically)</label>
+              <span id="note-status" class="text-[11px] text-emerald-600 font-semibold"></span>
+            </div>
+            <textarea id="reader-note" oninput="saveNote()" rows="2" placeholder="Write formulas, summaries, or questions for this chapter..." class="w-full rounded-xl border border-gray-200 p-2.5 text-sm bg-white"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="px-4 py-3 border-t flex items-center justify-between bg-white text-xs">
+        <button onclick="prevChapter()" class="px-4 py-2 rounded-xl bg-gray-100 font-bold">← Previous Chapter</button>
+        <span id="reader-progress" class="font-bold text-gray-600"></span>
+        <button onclick="nextChapter()" class="px-4 py-2 rounded-xl bg-[#191926] text-[#D4F366] font-bold">Next Chapter →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL BOOK READER: EMBEDDED INSIDE QUANTUMedu -->
+  <div id="online-reader-modal" class="fixed inset-0 bg-black/70 hidden items-center justify-center p-2 md:p-5 z-[60]">
+    <div class="bg-white w-full max-w-6xl rounded-3xl overflow-hidden flex flex-col h-[94vh]">
+      <div class="p-4 border-b flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0"><p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-500">QUANTUMedu Global Reader</p><h3 id="online-reader-title" class="font-extrabold text-base text-[#191926] truncate">Book reader</h3><p id="online-reader-author" class="text-xs text-gray-500"></p></div>
+        <button onclick="closeOnlineReader()" class="px-3 py-2 rounded-xl bg-red-100 text-red-600 text-xs font-extrabold">Close ✕</button>
+      </div>
+      <div class="flex-1 min-h-0 bg-gray-100">
+        <iframe id="online-reader-frame" title="Online book reader" class="w-full h-full border-0" loading="lazy" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <p class="px-4 py-2 text-[10px] text-gray-500 bg-white border-t">Reading is provided by the book’s source. Some titles may require a free Archive.org sign-in, borrowing, or may not support embedded reading. QUANTUMedu does not host third-party books.</p>
+    </div>
+  </div>
+
+  <script>
+    const PAYMENT_NUMBER = "255705149954";
+    const BACKEND_PRO_URL = "";
+
+    const PLAN_PRICES_TZS = {
+      "Free": "TZS 0",
+      "Pro Monthly": "TZS 20,000/mo",
+      "Lifetime": "TZS 100,000"
+    };
+
+    const BOOKS = [
+      {
+        id: "calc-101", title: "Foundations of Calculus", author: "Abuumaths", category: "Mathematics", pages: "320 pages",
+        chapters: [
+          { title: "Ch. 1: Limits & Continuity", body: "<p>Calculus studies continuous change. A limit describes the value a function approaches as its input gets arbitrarily close to a target point.</p>" },
+          { title: "Ch. 2: Derivatives", body: "<p>The derivative measures instantaneous rate of change. For f(x) = xⁿ, f'(x) = n·xⁿ⁻¹.</p>" },
+          { title: "Ch. 3: Definite Integrals", body: "<p>Integration accumulates quantities and computes signed area under a curve.</p>" }
+        ]
+      },
+      {
+        id: "phys-201", title: "Quantum Mechanics Basics", author: "Dr. Alan Wright", category: "Physics", pages: "280 pages",
+        chapters: [
+          { title: "Ch. 1: Wave-Particle Duality", body: "<p>At atomic scales, light and matter exhibit both wave interference and particle interactions.</p>" },
+          { title: "Ch. 2: Superposition & States", body: "<p>Quantum states are represented by probability amplitudes.</p>" }
+        ]
+      },
+      {
+        id: "cs-301", title: "Python & AI Architecture", author: "QUANTUMedu Learning Team", category: "Computer Science", pages: "410 pages", premium: true,
+        chapters: [
+          { title: "Ch. 1: Clean Python Data Structures", body: "<p>Lists, dictionaries, and generators power data pipelines and numerical workflows.</p>" },
+          { title: "Ch. 2: Building AI Assistants", body: "<p>Effective AI apps combine structured prompts, context, and clear UI feedback.</p>" }
+        ]
+      },
+      {
+        id: "it-101", title: "Information Technology Fundamentals", author: "QUANTUMedu Learning Team", category: "Information Technology", pages: "Study guide", premium: false,
+        chapters: [
+          { title: "Ch. 1: Understanding Information Technology", body: "<p><strong>Information Technology (IT)</strong> is the use of computers, software, networks and digital systems to create, process, store, secure and share information.</p><h5 class='font-bold mt-4 mb-2'>Data and information</h5><p><strong>Data</strong> consists of raw facts such as numbers, names or dates. <strong>Information</strong> is data that has been organised and given meaning. For example, individual examination marks are data; a class performance report is information.</p><h5 class='font-bold mt-4 mb-2'>Main parts of an IT system</h5><ul class='list-disc pl-5 space-y-1'><li>Hardware: physical equipment such as computers, keyboards and servers.</li><li>Software: programs and operating systems that instruct hardware.</li><li>Data: facts processed by the system.</li><li>People: users, administrators and technical staff.</li><li>Processes: procedures that guide how work is performed.</li><li>Networks: connections that allow devices to exchange data.</li></ul>" },
+          { title: "Ch. 2: Uses, Benefits and Responsible IT", body: "<p>IT is used in education, health, banking, business, transport, government and communication. Learning platforms distribute lessons; hospital systems organise records; and banking systems process transactions.</p><h5 class='font-bold mt-4 mb-2'>Benefits</h5><ul class='list-disc pl-5 space-y-1'><li>Faster communication and access to information.</li><li>More accurate record keeping when systems are designed well.</li><li>Automation of repetitive tasks.</li><li>Collaboration across different locations.</li></ul><h5 class='font-bold mt-4 mb-2'>Responsible use</h5><p>Protect passwords, keep software updated, back up important files, respect copyright, verify information before sharing it and avoid exposing other people’s private data. IT systems should also be accessible and designed with users’ needs in mind.</p>" }
+        ]
+      },
+      {
+        id: "ps-101", title: "Problem-Solving & Computational Thinking", author: "QUANTUMedu Learning Team", category: "Problem-Solving", pages: "Study guide", premium: false,
+        chapters: [
+          { title: "Ch. 1: A Structured Problem-Solving Method", body: "<p>Problem-solving is a systematic process for moving from an existing situation to a desired result. Begin by defining the problem clearly rather than immediately choosing a solution.</p><ol class='list-decimal pl-5 space-y-1'><li>Identify the problem and the people affected.</li><li>Gather relevant facts and constraints.</li><li>Break a large problem into smaller parts (decomposition).</li><li>Identify patterns and remove irrelevant detail (abstraction).</li><li>Develop possible solutions and compare them.</li><li>Choose a solution, implement it and test the result.</li><li>Review feedback and improve the solution.</li></ol><p class='mt-3'>Example: If a library struggles to track borrowed books, first identify what information must be recorded, who uses it and what rules apply before designing a digital system.</p>" },
+          { title: "Ch. 2: Algorithms, Pseudocode and Flowcharts", body: `<p>An <strong>algorithm</strong> is a finite, ordered set of steps for solving a problem. A good algorithm is clear, has defined inputs and outputs, and eventually terminates.</p><h5 class='font-bold mt-4 mb-2'>Example pseudocode: find the larger of two values</h5><pre class='bg-gray-100 rounded-xl p-3 text-sm overflow-x-auto'>START
+INPUT A, B
+IF A &gt; B THEN
+  DISPLAY A
+ELSE
+  DISPLAY B
+END IF
+STOP</pre><p class='mt-3'>A flowchart represents steps visually. Common symbols include an oval for Start/End, a rectangle for a process, a parallelogram for input/output and a diamond for a decision.</p><p class='mt-3'>Test an algorithm with normal, boundary and unusual inputs. If a result is incorrect, trace each step, locate the cause and revise the logic.</p>` }
+        ]
+      },
+      {
+        id: "cf-101", title: "Fundamentals of Computer Systems", author: "QUANTUMedu Learning Team", category: "Computer Fundamentals", pages: "Study guide", premium: false,
+        chapters: [
+          { title: "Ch. 1: Computer Components", body: "<p>A computer is an electronic device that accepts input, processes data according to instructions, stores data and produces output.</p><h5 class='font-bold mt-4 mb-2'>The basic components</h5><ul class='list-disc pl-5 space-y-1'><li>CPU: executes instructions and coordinates system operations.</li><li>RAM: temporary working memory; its contents are normally lost when power is removed.</li><li>Storage: SSDs and hard drives retain files when the computer is off.</li><li>Input devices: keyboard, mouse, scanner and microphone.</li><li>Output devices: monitor, printer and speakers.</li><li>Motherboard: connects major internal components.</li></ul><p class='mt-3'>The CPU commonly includes an arithmetic logic unit, a control unit and fast internal registers.</p>" },
+          { title: "Ch. 2: Software, Operating Systems and Number Systems", body: "<p><strong>System software</strong> manages the computer and provides a platform for applications. An operating system manages memory, processes, files, devices and user accounts. <strong>Application software</strong> helps users perform tasks such as writing documents, browsing or editing images.</p><h5 class='font-bold mt-4 mb-2'>How computers represent data</h5><p>Digital computers represent information using binary digits (bits): 0 and 1. Eight bits form one byte. Text, images, audio and instructions are encoded into binary patterns.</p><p class='mt-3'>A computer system works best when hardware, software and users work together. Regular updates, safe handling and backups help maintain reliability.</p>" }
+        ]
+      },
+      {
+        id: "app-101", title: "Computer Applications", author: "QUANTUMedu Learning Team", category: "Computer Applications", pages: "Study guide", premium: false,
+        chapters: [
+          { title: "Ch. 1: Documents, Spreadsheets and Presentations", body: "<p>Computer applications are programs designed to help users complete tasks. Word processors create and format documents using headings, paragraphs, tables and page layouts.</p><p class='mt-3'>Spreadsheets organise information in rows and columns. A cell can contain text, a number or a formula. For example, <code>=SUM(B2:B8)</code> adds the values in cells B2 through B8. Charts help communicate patterns in data.</p><p class='mt-3'>Presentation software arranges information into slides. Effective slides use readable text, consistent formatting and visuals that support the message rather than distract from it.</p>" },
+          { title: "Ch. 2: Databases, Collaboration and File Management", body: "<p>Database applications store structured records and make it possible to search, update and report information. Collaboration tools allow people to share documents, communicate and work on projects.</p><p class='mt-3'>Organise files using meaningful names and folders. Use appropriate file formats, keep backup copies and check sharing permissions before sending a document. When working with spreadsheets, validate data and protect sensitive information.</p><p class='mt-3'>Choose an application based on the task, the users’ skills, compatibility, accessibility and data protection requirements.</p>" }
+        ]
+      },
+      {
+        id: "prog-101", title: "Programming Fundamentals", author: "QUANTUMedu Learning Team", category: "Programming", pages: "Study guide", premium: true,
+        chapters: [
+          { title: "Ch. 1: Variables, Data Types and Decisions", body: `<p>A program is a set of instructions that a computer executes. A variable is a named location used to refer to a value. Common data types include integers, decimal numbers, strings and Boolean values.</p><p class='mt-3'>An assignment stores a value in a variable. Operators perform arithmetic, comparisons and logical operations. Conditional statements allow a program to choose a path based on whether a condition is true or false.</p><pre class='bg-gray-100 rounded-xl p-3 text-sm overflow-x-auto'>score = 72
+if score &gt;= 50:
+    print("Pass")
+else:
+    print("Try again")</pre>" },
+          { title: "Ch. 2: Loops, Functions and Debugging", body: "<p>Loops repeat instructions. A <code>for</code> loop is useful when iterating through a collection or known sequence; a <code>while</code> loop repeats while a condition remains true.</p><p class='mt-3'>Functions group reusable instructions. They can accept parameters and return results. Breaking a program into small functions makes it easier to test and maintain.</p><p class='mt-3'>Debugging is the process of finding and correcting errors. Read error messages, reproduce the problem, inspect variable values and test one change at a time. Good programs use clear names, comments where useful and tests for important cases.</p>` }
+        ]
+      },
+      {
+        id: "db-101", title: "Database Management Systems", author: "QUANTUMedu Learning Team", category: "Databases", pages: "Study guide", premium: true,
+        chapters: [
+          { title: "Ch. 1: Tables, Keys and Relationships", body: "<p>A Database Management System (DBMS) is software used to define, create, store, retrieve and manage data. In a relational database, data is organised into tables containing rows and columns.</p><ul class='list-disc pl-5 space-y-1'><li>Primary key: uniquely identifies each row in a table.</li><li>Foreign key: refers to a key in another table and helps connect records.</li><li>One-to-one, one-to-many and many-to-many: common relationship types.</li></ul><p class='mt-3'>For example, a Student table can be related to an Enrolment table so that each enrolment record identifies the student taking a course.</p>" },
+          { title: "Ch. 2: SQL, Normalisation and Data Protection", body: `<p>SQL is a language used with relational databases. Common commands include <code>SELECT</code> to retrieve records, <code>INSERT</code> to add records, <code>UPDATE</code> to modify records and <code>DELETE</code> to remove records.</p><pre class='bg-gray-100 rounded-xl p-3 text-sm overflow-x-auto'>SELECT name, email
+FROM Students
+WHERE programme = 'IT';</pre><p class='mt-3'>Normalisation organises tables to reduce unnecessary duplication and update anomalies. Database security includes access control, strong authentication, backups, encryption where appropriate and careful handling of personal information.</p>` }
+        ]
+      },
+      {
+        id: "net-101", title: "Computer Networks", author: "QUANTUMedu Learning Team", category: "Computer Networks", pages: "Study guide", premium: true,
+        chapters: [
+          { title: "Ch. 1: Network Types and Devices", body: "<p>A computer network connects devices so they can communicate and share resources. A LAN covers a limited area such as an office or campus; a WAN connects networks over larger geographic areas.</p><p class='mt-3'>A switch connects devices within a local network. A router forwards traffic between networks. A wireless access point allows Wi-Fi devices to connect. Network design considers performance, reliability, security and cost.</p>" },
+          { title: "Ch. 2: IP Addresses, DNS and Protocols", body: "<p>An IP address identifies a device interface on an IP network. DNS translates human-readable domain names into IP addresses. Protocols define rules for communication: HTTP/HTTPS support web communication, while TCP and UDP provide transport services.</p><p class='mt-3'>Use secure Wi-Fi settings, update router firmware, protect network credentials and avoid sharing sensitive information over untrusted connections.</p>" }
+        ]
+      },
+      {
+        id: "web-101", title: "Web Development Basics", author: "QUANTUMedu Learning Team", category: "Web Development", pages: "Study guide", premium: true,
+        chapters: [
+          { title: "Ch. 1: HTML and CSS", body: "<p>HTML describes the structure and meaning of a web page. Elements such as headings, paragraphs, links, images, forms and navigation organise content.</p><p class='mt-3'>CSS controls presentation, including colours, spacing, typography and responsive layouts. A responsive page adapts to different screen sizes. Semantic HTML and sufficient colour contrast improve accessibility.</p>" },
+          { title: "Ch. 2: JavaScript and Publishing a Website", body: "<p>JavaScript adds behaviour to web pages. It can respond to user actions, validate forms, update content and communicate with web services. Keep code organised and validate input before using it.</p><p class='mt-3'>A website can be published using a hosting provider. Before publishing, test links, mobile layouts, forms, accessibility, loading speed and privacy settings. Never place private API secrets in public front-end code.</p>" }
+        ]
+      },
+      {
+        id: "os-101", title: "Operating Systems", author: "QUANTUMedu Learning Team", category: "Operating Systems", pages: "Study guide", premium: true,
+        chapters: [
+          { title: "Ch. 1: Roles of an Operating System", body: "<p>An operating system manages computer hardware and provides services for applications. Its responsibilities include process scheduling, memory management, file management, device management and user interfaces.</p><p class='mt-3'>A process is a program in execution. The operating system allocates resources and coordinates processes so that multiple tasks can share the computer.</p>" },
+          { title: "Ch. 2: Files, Users and System Reliability", body: "<p>File systems organise data into files and directories. Permissions determine which users can read, change or execute resources. User accounts help separate personal settings and access rights.</p><p class='mt-3'>System reliability is supported by updates, backups, monitoring, malware protection and safe shutdown procedures. Administrators should apply the principle of least privilege: give each account only the access needed for its tasks.</p>" }
+        ]
+      },
+      {
+        id: "cyber-101", title: "Cybersecurity Fundamentals", author: "QUANTUMedu Learning Team", category: "Cybersecurity", pages: "Study guide", premium: true,
+        chapters: [
+          { title: "Ch. 1: Security Principles and Common Risks", body: "<p>Cybersecurity protects systems, networks and information. The confidentiality, integrity and availability (CIA) triad is a common foundation: information should be accessible only to authorised people, remain accurate and be available when needed.</p><p class='mt-3'>Common risks include phishing, weak or reused passwords, unpatched software, accidental data exposure and unsafe downloads. Be cautious with unexpected messages and verify requests through trusted channels.</p>" },
+          { title: "Ch. 2: Safer Accounts and Devices", body: "<p>Use unique passwords, enable multi-factor authentication when available, install updates, lock devices when unattended and maintain backups. Share the minimum information needed and review app permissions.</p><p class='mt-3'>An incident response plan should explain how to report a suspected problem, protect affected accounts, preserve relevant information and restore normal operations. Security is an ongoing practice, not a one-time installation.</p>" }
+        ]
+      }
+    ];
+
+    const COURSES = [
+      { id: "course-calc", title: "Calculus & Differential Equations", instructor: "Abuumaths", lessons: ["Limits & One-Sided Bounds", "Power & Chain Rules", "Related Rates Word Problems", "Intro to Separable ODEs"] },
+      { id: "course-phys", title: "Modern Physics & Quantum Lab", instructor: "Dr. Elena Vance", lessons: ["Photoelectric Effect", "de Broglie Wavelength", "Uncertainty Principle"] },
+      { id: "course-py", title: "Python for Scientific Computing", instructor: "Abuumaths", lessons: ["Variables & Loops", "Functions & Modules", "NumPy Arrays Basics"] }
+    ];
+
+    const QUIZ = [
+      { topic: "Math", q: "Derivative of x² is?", options: ["x", "2x", "x²"], answer: 1, explain: "By the power rule, d/dx(x²) = 2x." },
+      { topic: "Math", q: "Integral of 1 with respect to x is?", options: ["0", "x + C", "x²"], answer: 1, explain: "Antiderivative of 1 is x plus integration constant C." },
+      { topic: "Physics", q: "Discrete packets of light energy are called?", options: ["Neutrons", "Photons", "Quarks"], answer: 1, explain: "Einstein and Planck described light quanta as photons." },
+      { topic: "Python", q: "Copyright owner of QUANTUMedu is?", options: ["Abuumaths", "Eduplex", "None"], answer: 0, explain: "QUANTUMedu is copyrighted under Abuumaths." }
+    ];
+
+    const STORAGE_KEY = "quantumedu_state_v9";
+    const defaultState = {
+      user: null,
+      plan: "Free", proRef: "", whatsappNumber: "", apiKey: "",
+      bookmarks: {}, notes: {}, progress: {}, completedLessons: {}, savedLibrary: {}, bestQuiz: null,
+      chat: [{ role: "ai", text: "Hello! Try a math prompt like 'derivative of x^4', 'integral of x^2', 'solve 2x + 6 = 0', or add a Gemini API key in ⚙️ API Key." }]
+    };
+    let state = { ...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
+    if (!Array.isArray(state.chat) || state.chat.length === 0) state.chat = [...defaultState.chat];
+
+    let authMode = "login";
+    let pendingPlan = state.plan === "Free" ? "Pro Monthly" : state.plan;
+    let activeCategory = "All";
+    let activeQuizTopic = "All";
+    let currentBookIdx = 0;
+    let currentChapterIdx = 0;
+    let fontSize = 16;
+
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function normalizeWhatsApp(raw) { return (raw || "").replace(/\D/g, ""); }
+
+    function updateAuthUI() {
+      const gate = document.getElementById('auth-gate');
+      const shell = document.querySelector('.glass-shell');
+      const loginBtn = document.getElementById('auth-header-btn');
+      const logoutBtn = document.getElementById('logout-header-btn');
+      const avatar = document.getElementById('user-avatar');
+      const accLabel = document.getElementById('pro-account-label');
+      const loggedIn = !!(state.user && state.user.email);
+
+      if (gate) gate.classList.toggle('hidden', loggedIn);
+      if (shell) {
+        shell.classList.toggle('hidden', !loggedIn);
+        shell.classList.toggle('flex', loggedIn);
+      }
+
+      if (loggedIn) {
+        const initials = (state.user.name || state.user.email).slice(0, 2).toUpperCase();
+        loginBtn.textContent = state.user.studentId || state.user.email;
+        logoutBtn.classList.remove('hidden');
+        avatar.textContent = initials;
+        accLabel.textContent = `${state.user.email}${state.user.studentId ? ` (${state.user.studentId})` : ""}`;
+        document.getElementById('modal-user-name').textContent = state.user.name || "—";
+        document.getElementById('modal-user-email').textContent = state.user.email || "—";
+        document.getElementById('modal-user-id').textContent = state.user.studentId || "—";
+      } else {
+        loginBtn.textContent = "Account";
+        logoutBtn.classList.add('hidden');
+        avatar.textContent = "AM";
+        accLabel.textContent = "Hajaingia";
+      }
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      window.authMode = authMode;
+      const isReg = mode === "register";
+      document.getElementById('gate-name-wrap').classList.toggle('hidden', !isReg);
+      document.getElementById('gate-submit-btn').textContent = isReg ? "Register & Send Verification" : "Login";
+      document.getElementById('gate-tab-login').className = !isReg ? "py-2 rounded-xl bg-[#191926] text-[#D4F366]" : "py-2 rounded-xl text-gray-700";
+      document.getElementById('gate-tab-register').className = isReg ? "py-2 rounded-xl bg-[#191926] text-[#D4F366]" : "py-2 rounded-xl text-gray-700";
+      document.getElementById('gate-error').textContent = "";
+      document.getElementById('gate-status').textContent = "";
+    }
+
+    function openAuthModal() { const m = document.getElementById('auth-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeAuthModal() { const m = document.getElementById('auth-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    function syncWhatsAppDisplay() {
+      const clean = normalizeWhatsApp(state.whatsappNumber);
+      document.getElementById('wa-display-label').textContent = clean ? `+${clean}` : "Weka namba kamili chini";
+    }
+    function updateWhatsAppNumber() {
+      state.whatsappNumber = normalizeWhatsApp(document.getElementById('pro-wa-input').value);
+      saveState(); syncWhatsAppDisplay();
+      document.getElementById('pro-error').textContent = "";
+    }
+    function updateProUI() {
+      const isPro = state.plan !== "Free";
+      document.getElementById('pro-badge').textContent = isPro ? state.plan.toUpperCase() : "FREE";
+      document.getElementById('pro-card-title').textContent = isPro ? "Pro Vault & Export Unlocked" : "Unlock 5,000+ eBooks & AI Tools";
+      document.getElementById('pro-card-btn').textContent = isPro ? "Manage Plan" : "Explore Pro";
+      document.getElementById('pro-vault-banner').classList.toggle('hidden', !isPro);
+      document.getElementById('pro-meta-label').textContent = state.proRef
+        ? `Plan: ${state.plan} • Ref: ${state.proRef} • Mixx: ${PAYMENT_NUMBER}`
+        : `Plan: ${state.plan} • Verified via Backend Pro`;
+      if (typeof renderBooks === "function" && document.getElementById('study-guides-grid')) renderBooks(BOOKS);
+    }
+    function selectPlan(plan) {
+      pendingPlan = plan;
+      const priceLabel = PLAN_PRICES_TZS[plan] || "TZS 0";
+      document.getElementById('selected-plan-label').textContent = `${plan} (${priceLabel})`;
+      document.getElementById('pro-error').textContent = "";
+      ["Free", "Pro Monthly", "Lifetime"].forEach(p => {
+        const btn = document.getElementById(`plan-btn-${p}`);
+        if (!btn) return;
+        btn.className = p === plan
+          ? "p-3 rounded-2xl border-2 border-[#191926] bg-[#D4F366]/30 text-left"
+          : "p-3 rounded-2xl border text-left";
+      });
+    }
+    function openProModal() {
+      pendingPlan = state.plan === "Free" ? "Pro Monthly" : state.plan;
+      selectPlan(pendingPlan);
+      updateAuthUI();
+      document.getElementById('pro-wa-input').value = state.whatsappNumber || "";
+      document.getElementById('pro-ref-input').value = state.proRef || "";
+      document.getElementById('copy-status').textContent = "";
+      document.getElementById('pro-backend-status').textContent = "";
+      document.getElementById('pro-error').textContent = "";
+      syncWhatsAppDisplay();
+      const m = document.getElementById('pro-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeProModal() { const m = document.getElementById('pro-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function copyPayNumber() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PAYMENT_NUMBER).catch(() => {});
+      }
+      document.getElementById('copy-status').textContent = `Copied ${PAYMENT_NUMBER} ✓`;
+    }
+    async function checkProFromBackend() {
+      const ref = document.getElementById('pro-ref-input').value.trim();
+      const statusEl = document.getElementById('pro-backend-status');
+      const errEl = document.getElementById('pro-error');
+      errEl.textContent = "";
+      if (!state.user || !state.user.email) {
+        errEl.textContent = "Ingia kwanza ili Backend Pro itambue akaunti yako.";
+        return;
+      }
+      if (ref) state.proRef = ref;
+      saveState();
+      if (!BACKEND_PRO_URL) {
+        statusEl.textContent = "Backend Pro haijaunganishwa bado (weka BACKEND_PRO_URL). Tumia 'Send Proof on WhatsApp'.";
+        return;
+      }
+      statusEl.textContent = "Inahakiki hali ya Pro kwenye server...";
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (state.user.token) headers["Authorization"] = `Bearer ${state.user.token}`;
+        const res = await fetch(`${BACKEND_PRO_URL}/api/pro/status`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ email: state.user.email, studentId: state.user.studentId, reference_id: ref })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data && data.active) {
+          state.plan = data.plan || pendingPlan;
+          saveState(); updateProUI();
+          statusEl.textContent = `Pro imethibitishwa ✓ (${state.plan})`;
+        } else {
+          state.plan = "Free";
+          saveState(); updateProUI();
+          statusEl.textContent = "Bado haijathibitishwa (pending).";
+        }
+      } catch (e) {
+        errEl.textContent = `Imeshindwa kuwasiliana na Backend Pro: ${e.message}`;
+        statusEl.textContent = "";
+      }
+    }
+    function sendWhatsAppProof() {
+      const wa = normalizeWhatsApp(document.getElementById('pro-wa-input').value || state.whatsappNumber);
+      const ref = document.getElementById('pro-ref-input').value.trim();
+      if (!state.user || !state.user.email) {
+        document.getElementById('pro-error').textContent = "Ingia kwanza ili email yako ijumuishwe kwenye risiti.";
+        return;
+      }
+      if (wa.length < 12) {
+        document.getElementById('pro-error').textContent = "Weka namba kamili ya WhatsApp (tarakimu 12+, mfano 255...).";
+        return;
+      }
+      if (!ref || ref.length < 4) {
+        document.getElementById('pro-error').textContent = "Weka Transaction / Reference ID ya Mixx by Yas kwanza.";
+        return;
+      }
+      state.whatsappNumber = wa;
+      state.proRef = ref;
+      saveState(); syncWhatsAppDisplay();
+      const priceLabel = PLAN_PRICES_TZS[pendingPlan] || "TZS 0";
+      const text = encodeURIComponent(
+        `Habari Abuumaths, nimelipa QUANTUMedu Pro (${pendingPlan} - ${priceLabel}) kupitia Mixx by Yas ${PAYMENT_NUMBER}. Email: ${state.user.email} (${state.user.studentId}). Ref: ${ref}`
+      );
+      window.open(`https://wa.me/${wa}?text=${text}`, "_blank");
+    }
+    function setPlan(plan) {
+      state.plan = plan;
+      if (plan === "Free") state.proRef = "";
+      saveState(); updateProUI(); closeProModal();
+    }
+    function exportNotes() {
+      const entries = Object.entries(state.notes || {}).filter(([, v]) => v && v.trim());
+      const content = entries.length
+        ? entries.map(([k, v]) => `[${k}]\n${v}`).join("\n\n---\n\n")
+        : "No saved study notes yet.";
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "QUANTUMedu-Abuumaths-Notes.txt"; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function updateAiModeLabel() {
+      document.getElementById('ai-mode-label').textContent = state.apiKey
+        ? "Mode: Gemini AI Connected"
+        : "Mode: Offline Math & Science Solver";
+    }
+    function openApiKeyModal() {
+      document.getElementById('gemini-key-input').value = state.apiKey || "";
+      const m = document.getElementById('apikey-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeApiKeyModal() { const m = document.getElementById('apikey-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function saveApiKey() {
+      state.apiKey = document.getElementById('gemini-key-input').value.trim();
+      saveState(); updateAiModeLabel(); closeApiKeyModal();
+    }
+    function clearApiKey() { state.apiKey = ""; saveState(); updateAiModeLabel(); closeApiKeyModal(); }
+
+    function solveOfflineMath(msg) {
+      const s = msg.toLowerCase().replace(/\s+/g, " ").trim();
+      const dMatch = s.match(/derivative(?:\s+of)?\s+x\^(\d+)/);
+      if (dMatch) {
+        const n = Number(dMatch[1]);
+        return `d/dx(x^${n}) = ${n === 1 ? "1" : `${n}x^${n - 1}`}`;
+      }
+      const iMatch = s.match(/integral(?:\s+of)?\s+x\^(\d+)/);
+      if (iMatch) {
+        const n = Number(iMatch[1]) + 1;
+        return `∫ x^${iMatch[1]} dx = (1/${n})x^${n} + C`;
+      }
+      const linMatch = s.match(/solve\s+(-?\d*\.?\d*)x\s*([+-]\s*\d+\.?\d*)\s*=\s*0/);
+      if (linMatch) {
+        const a = linMatch[1] === "" || linMatch[1] === "+" ? 1 : linMatch[1] === "-" ? -1 : Number(linMatch[1]);
+        const b = Number(linMatch[2].replace(/\s+/g, ""));
+        return `x = ${(-b / a).toFixed(4).replace(/\.?0+$/, "")}`;
+      }
+      const quadMatch = s.match(/quadratic\s+x\^2\s*([+-]\s*\d+)\s*x\s*([+-]\s*\d+)\s*=\s*0/);
+      if (quadMatch) {
+        const b = Number(quadMatch[1].replace(/\s+/g, ""));
+        const c = Number(quadMatch[2].replace(/\s+/g, ""));
+        const disc = b * b - 4 * c;
+        if (disc < 0) return `Complex roots: (${-b}/2) ± i·√(${-disc})/2`;
+        const r1 = (-b + Math.sqrt(disc)) / 2;
+        const r2 = (-b - Math.sqrt(disc)) / 2;
+        return `Roots: x₁ = ${r1}, x₂ = ${r2}`;
+      }
+      if (s.includes("formula")) return "Key formulas: d/dx(xⁿ)=nxⁿ⁻¹, F=ma, E=mc², v=Δx/Δt.";
+      return `Offline Solver: Try 'derivative of x^4', 'integral of x^2', 'solve 2x + 6 = 0', or add a Gemini API key in ⚙️ API Key for open-ended questions.`;
+    }
+
+    async function callGemini(prompt) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `You are QUANTUMedu AI Tutor by Abuumaths. Give a clear, concise educational answer: ${prompt}` }] }]
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "No response text returned.";
+    }
+
+    function toggleDrawer(open) {
+      const sb = document.getElementById('sidebar'); const bd = document.getElementById('drawer-backdrop');
+      if (open) { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); }
+      else { sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
+    }
+    function switchTab(id, btn) {
+      document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + id).classList.remove('hidden');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (id === 'library' && !onlineBooks.length) {
+        document.getElementById('library-search').value = librarySubject === 'All' ? 'Information Technology' : librarySubject;
+        searchOnlineLibrary(true);
+      }
+      toggleDrawer(false);
+    }
+
+    function handleGlobalSearch() {
+      const q = document.getElementById('global-search').value.toLowerCase().trim();
+      const box = document.getElementById('global-search-results');
+      filterLibrary();
+      if (!q) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      const bookMatches = BOOKS.filter(b => b.title.toLowerCase().includes(q) || b.category.toLowerCase().includes(q) || b.author.toLowerCase().includes(q));
+      const courseMatches = COURSES.filter(c => c.title.toLowerCase().includes(q) || c.lessons.some(l => l.toLowerCase().includes(q)));
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="flex justify-between"><p class="text-xs font-extrabold uppercase text-gray-500">Results: "${q}"</p><button onclick="clearGlobalSearch()" class="text-xs font-bold underline">Clear</button></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+          <div><p class="font-bold text-xs text-gray-400 mb-1">BOOKS (${bookMatches.length})</p>${bookMatches.map(b => `<button onclick="openReader(${BOOKS.findIndex(x => x.id === b.id)})" class="block w-full text-left px-3 py-2 rounded-xl bg-gray-50 font-semibold mb-1">📚 ${b.title}</button>`).join('') || '<p class="text-xs text-gray-400">None</p>'}</div>
+          <div><p class="font-bold text-xs text-gray-400 mb-1">COURSES (${courseMatches.length})</p>${courseMatches.map(c => `<button onclick="switchTab('courses', document.querySelectorAll('.nav-item')[2])" class="block w-full text-left px-3 py-2 rounded-xl bg-gray-50 font-semibold mb-1">🎓 ${c.title}</button>`).join('') || '<p class="text-xs text-gray-400">None</p>'}</div>
+        </div>`;
+    }
+    function clearGlobalSearch() { document.getElementById('global-search').value = ''; handleGlobalSearch(); }
+
+    function getCourseProgress(course) {
+      const done = course.lessons.filter((_, idx) => !!state.completedLessons[`${course.id}:${idx}`]).length;
+      return Math.round((done / course.lessons.length) * 100);
+    }
+    function renderCourses() {
+      document.getElementById('courses-grid').innerHTML = COURSES.map(c => {
+        const pct = getCourseProgress(c);
+        return `<div class="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+          <div class="flex items-start justify-between gap-3"><div><h4 class="font-extrabold text-base text-[#191926]">${c.title}</h4><p class="text-xs text-gray-500">Instructor: ${c.instructor}</p></div><span class="text-xs font-bold bg-[#D4F366] text-[#191926] px-3 py-1 rounded-full">${pct}%</span></div>
+          <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden"><div class="bg-[#191926] h-full" style="width:${pct}%"></div></div>
+          <div class="space-y-2">${c.lessons.map((lesson, idx) => {
+            const key = `${c.id}:${idx}`; const checked = !!state.completedLessons[key];
+            return `<label class="flex items-center justify-between p-3 rounded-2xl bg-gray-50 cursor-pointer text-sm"><span class="flex items-center gap-2.5"><input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleLesson('${key}')" class="accent-[#191926] w-4 h-4" /><span class="${checked ? 'line-through text-gray-400' : 'text-[#191926] font-medium'}">${lesson}</span></span><span class="text-[11px] font-bold ${checked ? 'text-emerald-600' : 'text-gray-400'}">${checked ? 'Done' : 'Lesson'}</span></label>`;
+          }).join('')}</div>
+        </div>`;
+      }).join('');
+      const calc = COURSES.find(x => x.id === 'course-calc'); const phys = COURSES.find(x => x.id === 'course-phys');
+      if (calc) document.getElementById('dash-calc-progress').textContent = `${getCourseProgress(calc)}% completed • ${calc.lessons.length} lessons`;
+      if (phys) document.getElementById('dash-phys-progress').textContent = `${getCourseProgress(phys)}% completed • ${phys.lessons.length} lessons`;
+    }
+    function toggleLesson(key) { if (state.completedLessons[key]) delete state.completedLessons[key]; else state.completedLessons[key] = true; saveState(); renderCourses(); }
+
+    let librarySubject = "All";
+    let onlineBooks = [];
+    let onlinePage = 1;
+    let onlineQuery = "";
+    let showingSavedOnlineBooks = false;
+    const LIBRARY_SUBJECTS = ["All", "Information Technology", "Problem-Solving", "Computer Fundamentals", "Computer Applications", "Programming", "Databases", "Computer Networks", "Web Development", "Operating Systems", "Cybersecurity", "Mathematics", "Physics", "Chemistry", "Computer Science", "Engineering", "Business"];
+
+    function renderCategories() {
+      const host = document.getElementById('category-filters');
+      host.innerHTML = LIBRARY_SUBJECTS.map(c => `<button onclick="selectCategory('${c}')" class="px-3 py-1.5 rounded-full text-[11px] font-bold ${librarySubject === c ? 'bg-[#D4F366] text-[#191926]' : 'bg-white/10 text-white hover:bg-white/20'}">${c}</button>`).join('');
+    }
+    function selectCategory(cat) {
+      librarySubject = cat;
+      showingSavedOnlineBooks = false;
+      renderCategories();
+      const input = document.getElementById('library-search');
+      if (cat !== "All") input.value = cat;
+      searchOnlineLibrary(true);
+    }
+    function escapeLibraryText(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function encodeLibraryArg(value) {
+      return encodeURIComponent(String(value ?? '')).replace(/'/g, "%27");
+    }
+    function getOpenLibraryCover(book, size = "M") {
+      return book.cover_i ? `https://covers.openlibrary.org/b/id/${book.cover_i}-${size}.jpg` : "";
+    }
+    function isOnlineReadable(book) {
+      return book.ebook_access === "public" && Array.isArray(book.ia) && book.ia.length > 0;
+    }
+    function onlineBookCard(book) {
+      const key = book.key || book.id || "";
+      const title = escapeLibraryText(book.title || "Untitled");
+      const author = escapeLibraryText((book.author_name || ["Unknown author"]).slice(0, 2).join(", "));
+      const year = book.first_publish_year || "Year not listed";
+      const cover = getOpenLibraryCover(book);
+      const saved = !!state.savedLibrary?.[key];
+      const readable = isOnlineReadable(book);
+      const identifier = readable ? String(book.ia[0] || "") : "";
+      const safeIdentifier = /^[A-Za-z0-9._-]+$/.test(identifier);
+      const canOpen = readable && safeIdentifier;
+      const action = canOpen
+        ? `<button onclick="openOnlineReader('${encodeLibraryArg(identifier)}','${encodeLibraryArg(book.title || 'Untitled')}','${encodeLibraryArg((book.author_name || ['Unknown author']).slice(0,2).join(', '))}')" class="flex-1 text-center rounded-xl px-3 py-2.5 text-[11px] font-extrabold bg-[#191926] text-[#D4F366]">Read Inside QUANTUMedu</button>`
+        : `<button type="button" disabled class="flex-1 text-center rounded-xl px-3 py-2.5 text-[11px] font-extrabold bg-gray-100 text-gray-500 cursor-not-allowed">${book.ebook_access === 'borrowable' ? 'Borrowing may be required' : 'No in-app reader'}</button>`;
+      const status = canOpen ? 'Public full-text record · embedded reader available' : (book.ebook_access === 'borrowable' ? 'Borrowing or source sign-in may be required' : 'Catalogue record only · no confirmed free in-app text');
+      return `<article class="bg-white rounded-3xl border border-gray-100 overflow-hidden flex flex-col shadow-sm">
+        <div class="h-48 bg-[#F0F1F7] flex items-center justify-center p-3">
+          ${cover ? `<img src="${cover}" alt="${title} cover" loading="lazy" class="h-full max-w-full object-contain rounded-lg" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')"><div class="hidden text-5xl">📘</div>` : `<div class="text-5xl">📘</div>`}
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-500">Open Library catalogue</p>
+          <h5 class="font-extrabold text-sm text-[#191926] mt-1 leading-snug">${title}</h5>
+          <p class="text-xs text-gray-500 mt-2">By ${author}</p>
+          <p class="text-[11px] text-gray-400 mt-1">First published: ${year} · ${book.edition_count || 1} edition(s)</p>
+          <div class="mt-auto pt-4 flex gap-2">
+            ${action}
+            <button onclick="toggleSaveOnlineBook('${encodeLibraryArg(key)}')" class="rounded-xl border border-gray-200 px-3 py-2.5 text-sm" title="Save book">${saved ? '🔖' : '＋'}</button>
+          </div>
+          <p class="text-[10px] mt-2 ${canOpen ? 'text-emerald-600' : 'text-gray-400'}">${status}</p>
+        </div>
+      </article>`;
+    }
+    function renderOnlineBooks(list) {
+      const grid = document.getElementById('book-grid');
+      grid.innerHTML = list.length ? list.map(onlineBookCard).join('') : `<div class="col-span-full rounded-2xl bg-white p-8 text-center text-sm text-gray-500">No books to display. Try another search.</div>`;
+    }
+    async function searchOnlineLibrary(reset = true) {
+      const status = document.getElementById('library-status');
+      const grid = document.getElementById('book-grid');
+      showingSavedOnlineBooks = false;
+      if (reset) { onlinePage = 1; onlineBooks = []; }
+      const input = document.getElementById('library-search');
+      onlineQuery = (input.value || "").trim() || (librarySubject !== "All" ? librarySubject : "education");
+      status.textContent = "Searching Open Library…";
+      if (reset) grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-gray-500">Loading books…</div>`;
+      const query = encodeURIComponent(onlineQuery);
+      const fields = "key,title,author_name,first_publish_year,cover_i,edition_count,has_fulltext,ebook_access,ia";
+      try {
+        const response = await fetch(`https://openlibrary.org/search.json?q=${query}&fields=${fields}&limit=18&page=${onlinePage}`);
+        if (!response.ok) throw new Error(`Library service returned ${response.status}`);
+        const data = await response.json();
+        const results = data.docs || [];
+        onlineBooks = reset ? results : onlineBooks.concat(results);
+        document.getElementById('library-heading').textContent = `Results for “${onlineQuery}”`;
+        status.textContent = `${data.numFound?.toLocaleString?.() || results.length} catalogue matches · Showing ${onlineBooks.length}`;
+        renderOnlineBooks(onlineBooks);
+        document.getElementById('library-more').classList.toggle('hidden', onlineBooks.length >= (data.numFound || 0) || results.length < 18);
+      } catch (error) {
+        status.textContent = "Could not connect to Open Library. Check your internet connection and try again.";
+        if (reset) grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-rose-600">Library search failed. Please try again.</div>`;
+        document.getElementById('library-more').classList.add('hidden');
+      }
+    }
+    function loadMoreOnlineBooks() { onlinePage++; searchOnlineLibrary(false); }
+    function toggleSaveOnlineBook(encodedKey) {
+      const key = decodeURIComponent(encodedKey);
+      const found = onlineBooks.find(b => b.key === key);
+      if (!found) return;
+      state.savedLibrary = state.savedLibrary || {};
+      if (state.savedLibrary[key]) delete state.savedLibrary[key];
+      else state.savedLibrary[key] = found;
+      saveState();
+      if (showingSavedOnlineBooks) showSavedOnlineBooks();
+      else renderOnlineBooks(onlineBooks);
+    }
+    function showSavedOnlineBooks() {
+      showingSavedOnlineBooks = true;
+      const saved = Object.values(state.savedLibrary || {});
+      document.getElementById('library-heading').textContent = "Your saved books";
+      document.getElementById('library-status').textContent = `${saved.length} saved book(s) on this device`;
+      document.getElementById('library-more').classList.add('hidden');
+      renderOnlineBooks(saved);
+    }
+    function filterLibrary() {
+      const q = document.getElementById('global-search')?.value.toLowerCase().trim();
+      if (q && document.getElementById('tab-library') && !document.getElementById('tab-library').classList.contains('hidden')) {
+        document.getElementById('library-search').value = q;
+        searchOnlineLibrary(true);
+      }
+    }
+
+    function openOnlineReader(encodedIdentifier, encodedTitle, encodedAuthor) {
+      const identifier = decodeURIComponent(encodedIdentifier || "");
+      if (!/^[A-Za-z0-9._-]+$/.test(identifier)) {
+        alert("This book does not have a valid embedded reader identifier.");
+        return;
+      }
+      document.getElementById('online-reader-title').textContent = decodeURIComponent(encodedTitle || "Book reader");
+      document.getElementById('online-reader-author').textContent = decodeURIComponent(encodedAuthor || "");
+      const frame = document.getElementById('online-reader-frame');
+      frame.src = `https://archive.org/embed/${encodeURIComponent(identifier)}`;
+      const modal = document.getElementById('online-reader-modal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function closeOnlineReader() {
+      const modal = document.getElementById('online-reader-modal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      document.getElementById('online-reader-frame').src = 'about:blank';
+    }
+
+    function renderBooks(list) {
+      const grid = document.getElementById('study-guides-grid');
+      if (!grid) return;
+      grid.innerHTML = list.map((b) => {
+        const savedCh = state.progress[b.id] ?? 0;
+        const pct = Math.round(((savedCh + 1) / b.chapters.length) * 100);
+        const hasBookmark = !!state.bookmarks[b.id];
+        const locked = !!b.premium && state.plan === "Free";
+        return `<article class="bg-[#F8F8FC] p-4 rounded-2xl border border-gray-100 flex flex-col justify-between"><div>
+          <div class="flex items-center justify-between gap-2"><p class="text-[10px] font-extrabold uppercase tracking-wide text-indigo-500">${escapeLibraryText(b.category)}</p>${locked ? '<span class="text-[10px] font-extrabold bg-[#191926] text-[#D4F366] px-2 py-1 rounded-full">🔒 PRO</span>' : hasBookmark ? '<span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-1 rounded-full">🔖 Saved</span>' : '<span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full">FREE</span>'}</div>
+          <h5 class="font-extrabold text-sm text-[#191926] mt-2">${escapeLibraryText(b.title)}</h5><p class="text-[11px] text-gray-500 mt-1">${escapeLibraryText(b.author)} · ${b.chapters.length} chapters</p>
+          <div class="mt-3"><div class="flex justify-between text-[10px] text-gray-500 mb-1"><span>Reading progress</span><span>${locked ? 'Locked' : pct + '%'}</span></div><div class="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden"><div class="bg-[#191926] h-full" style="width:${locked ? 0 : pct}%"></div></div></div>
+        </div><button onclick="openReader(${BOOKS.indexOf(b)})" class="mt-4 w-full py-2.5 rounded-xl ${locked ? 'bg-[#D4F366] text-[#191926]' : 'bg-[#191926] text-[#D4F366]'} text-[11px] font-extrabold">${locked ? 'Explore Pro to Unlock' : (savedCh > 0 ? 'Continue Reading' : 'Read Guide')}</button></article>`;
+      }).join('');
+    }
+
+    function openReader(bookIdx) {
+      currentBookIdx = bookIdx; const book = BOOKS[bookIdx];
+      if (!book) return;
+      if (book.premium && state.plan === "Free") {
+        openProModal();
+        document.getElementById('pro-backend-status').textContent = `“${book.title}” is a QUANTUM Pro study guide. Choose a Pro plan to unlock it.`;
+        return;
+      }
+      currentChapterIdx = state.bookmarks[book.id] ?? state.progress[book.id] ?? 0;
+      renderChapterView(); const m = document.getElementById('reader-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function renderChapterView() {
+      const book = BOOKS[currentBookIdx]; const ch = book.chapters[currentChapterIdx];
+      state.progress[book.id] = currentChapterIdx; saveState();
+      document.getElementById('reader-title').textContent = book.title;
+      document.getElementById('reader-author').textContent = `By ${book.author} • ${book.chapters.length} Chapters`;
+      document.getElementById('reader-content').innerHTML = `<h4 class="text-xl font-extrabold mb-3">${ch.title}</h4>${ch.body}`;
+      document.getElementById('reader-progress').textContent = `Chapter ${currentChapterIdx + 1} of ${book.chapters.length}`;
+      const isBookmarked = state.bookmarks[book.id] === currentChapterIdx;
+      const bmBtn = document.getElementById('bookmark-btn');
+      bmBtn.textContent = isBookmarked ? "🔖 Bookmarked" : "🔖 Bookmark";
+      bmBtn.className = isBookmarked ? "px-3 py-1.5 rounded-lg bg-[#191926] text-[#D4F366] text-xs font-bold" : "px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold";
+      document.getElementById('chapter-list').innerHTML = book.chapters.map((c, idx) => `<button onclick="jumpChapter(${idx})" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold ${idx === currentChapterIdx ? 'bg-[#191926] text-[#D4F366]' : 'text-gray-700 hover:bg-gray-100'}">${c.title}</button>`).join('');
+      document.getElementById('reader-note').value = state.notes[`${book.id}:${currentChapterIdx}`] || "";
+      document.getElementById('note-status').textContent = ""; filterLibrary();
+    }
+    function jumpChapter(idx) { currentChapterIdx = idx; renderChapterView(); }
+    function prevChapter() { if (currentChapterIdx > 0) { currentChapterIdx--; renderChapterView(); } }
+    function nextChapter() { const book = BOOKS[currentBookIdx]; if (currentChapterIdx < book.chapters.length - 1) { currentChapterIdx++; renderChapterView(); } }
+    function toggleBookmark() { const book = BOOKS[currentBookIdx]; if (state.bookmarks[book.id] === currentChapterIdx) delete state.bookmarks[book.id]; else state.bookmarks[book.id] = currentChapterIdx; saveState(); renderChapterView(); }
+    function saveNote() { const book = BOOKS[currentBookIdx]; state.notes[`${book.id}:${currentChapterIdx}`] = document.getElementById('reader-note').value; saveState(); document.getElementById('note-status').textContent = "Saved ✓"; }
+    function closeReader() { const m = document.getElementById('reader-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function changeFont(d) { fontSize = Math.min(28, Math.max(12, fontSize + d)); document.getElementById('reader-content').style.fontSize = fontSize + 'px'; }
+    function toggleDarkReader() { document.getElementById('reader-box').classList.toggle('dark-reader'); }
+
+    function renderChat() {
+      const box = document.getElementById('chat-messages');
+      box.innerHTML = state.chat.map(item => item.role === 'user'
+        ? `<div class="text-right"><span class="inline-block bg-[#191926] text-[#D4F366] rounded-2xl px-4 py-2.5 text-sm max-w-[85%] text-left">${item.text}</span></div>`
+        : `<div class="text-left"><span class="inline-block bg-white border rounded-2xl px-4 py-2.5 text-sm max-w-[85%] text-gray-800 whitespace-pre-line">${item.text}</span></div>`
+      ).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+    function usePrompt(p) { const i = document.getElementById('chat-input'); i.value = p; i.focus(); }
+    async function sendMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input'); const btn = document.getElementById('send-btn');
+      const msg = input.value.trim(); if (!msg) return;
+      state.chat.push({ role: 'user', text: msg }); input.value = ''; renderChat();
+      btn.disabled = true; btn.textContent = "...";
+      let reply = "";
+      if (state.apiKey) {
+        try { reply = await callGemini(msg); }
+        catch (err) { reply = `${solveOfflineMath(msg)}\n(Gemini request failed: ${err.message})`; }
+      } else {
+        reply = solveOfflineMath(msg);
+      }
+      state.chat.push({ role: 'ai', text: reply }); saveState(); renderChat();
+      btn.disabled = false; btn.textContent = "Send";
+    }
+    function clearChat() { state.chat = [...defaultState.chat]; saveState(); renderChat(); }
+
+    function getFilteredQuiz() { return activeQuizTopic === "All" ? QUIZ : QUIZ.filter(q => q.topic === activeQuizTopic); }
+    function renderQuizFilters() {
+      const topics = ["All", ...new Set(QUIZ.map(q => q.topic))];
+      document.getElementById('quiz-topic-filters').innerHTML = topics.map(t => `<button onclick="selectQuizTopic('${t}')" class="px-3 py-1 rounded-full text-xs font-bold ${activeQuizTopic === t ? 'bg-[#191926] text-[#D4F366]' : 'bg-gray-100 text-gray-600'}">${t}</button>`).join('');
+    }
+    function selectQuizTopic(t) { activeQuizTopic = t; renderQuizFilters(); renderQuiz(); document.getElementById('quiz-result').innerHTML = ''; }
+    function updateQuizBestUI() {
+      const best = state.bestQuiz;
+      document.getElementById('quiz-best-badge').textContent = best ? `Best Score: ${best.score}/${best.total} (${best.topic})` : "Best Score: —";
+      document.getElementById('dash-quiz-best').textContent = best ? `${best.score}/${best.total} on ${best.topic}` : "No attempts yet";
+    }
+    function renderQuiz() {
+      const items = getFilteredQuiz();
+      document.getElementById('quiz-container').innerHTML = items.map((item, idx) => `<div class="p-4 rounded-2xl bg-gray-50"><span class="text-[10px] font-bold uppercase text-gray-400">${item.topic}</span><p class="font-bold text-sm text-[#191926] mt-0.5 mb-2">${idx + 1}. ${item.q}</p>${item.options.map((o, i) => `<label class="block text-sm py-0.5"><input type="radio" name="q${idx}" value="${i}"> ${o}</label>`).join('')}</div>`).join('');
+    }
+    function gradeQuiz() {
+      const items = getFilteredQuiz(); let score = 0;
+      const explanations = items.map((item, idx) => {
+        const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+        const isCorrect = sel && Number(sel.value) === item.answer;
+        if (isCorrect) score++;
+        return `<div class="p-3 rounded-xl ${isCorrect ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-900'}"><strong>Q${idx + 1}:</strong> ${isCorrect ? 'Correct ✓' : 'Review'} — ${item.explain}</div>`;
+      });
+      if (!state.bestQuiz || score >= state.bestQuiz.score) { state.bestQuiz = { score, total: items.length, topic: activeQuizTopic }; saveState(); }
+      updateQuizBestUI();
+      document.getElementById('quiz-result').innerHTML = `<p class="font-extrabold text-[#191926]">Score: ${score} / ${items.length}</p>${explanations.join('')}`;
+    }
+
+    window.state = state;
+    window.authMode = authMode;
+    window.saveState = saveState;
+    window.updateAuthUI = updateAuthUI;
+    window.updateProUI = updateProUI;
+    window.closeAuthModal = closeAuthModal;
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    updateAuthUI(); updateProUI(); syncWhatsAppDisplay(); updateAiModeLabel(); renderCategories(); renderBooks(BOOKS); renderCourses(); renderChat(); renderQuizFilters(); renderQuiz(); updateQuizBestUI();
+    window.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeOnlineReader(); });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendEmailVerification,
+      updateProfile,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVxYk6XF1oPjh5VcfxDdmFf7Gnfnp3d0M",
+      authDomain: "quantumedu-cf634.firebaseapp.com",
+      projectId: "quantumedu-cf634",
+      storageBucket: "quantumedu-cf634.firebasestorage",
+      messagingSenderId: "274505652047",
+      appId: "1:274505652047:web:88982f53ce23b548e7973a"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user && user.emailVerified) {
+        const token = await user.getIdToken();
+        window.state.user = {
+          name: user.displayName || user.email.split("@")[0],
+          email: user.email,
+          studentId: `QTM-${user.uid.slice(0, 6).toUpperCase()}`,
+          token
+        };
+        window.saveState();
+        window.updateAuthUI();
+        window.updateProUI();
+      } else {
+        window.state.user = null;
+        window.state.plan = "Free";
+        window.saveState();
+        window.updateAuthUI();
+        window.updateProUI();
+        if (user && !user.emailVerified) await signOut(auth);
+      }
+    });
+
+    window.submitAuth = async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("gate-name").value.trim();
+      const email = document.getElementById("gate-email").value.trim();
+      const password = document.getElementById("gate-password").value;
+      const errEl = document.getElementById("gate-error");
+      const statusEl = document.getElementById("gate-status");
+      errEl.textContent = "";
+      statusEl.textContent = "";
+
+      try {
+        if (window.authMode === "register") {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (name) await updateProfile(cred.user, { displayName: name });
+          await sendEmailVerification(cred.user);
+          await signOut(auth);
+          statusEl.textContent = "Akaunti imeundwa! Tumekutumia link ya uthibitisho kwenye email yako. Bofya link hiyo kisha urudi ku-Login.";
+        } else {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          if (!cred.user.emailVerified) {
+            await sendEmailVerification(cred.user);
+            await signOut(auth);
+            errEl.textContent = "Email yako bado haijathibitishwa. Tumekutumia link mpya — kagua inbox/spam kisha u-Login tena.";
+            return;
+          }
+          const token = await cred.user.getIdToken();
+          window.state.user = {
+            name: cred.user.displayName || email.split("@")[0],
+            email: cred.user.email,
+            studentId: `QTM-${cred.user.uid.slice(0, 6).toUpperCase()}`,
+            token
+          };
+          window.saveState();
+          window.updateAuthUI();
+          window.updateProUI();
+        }
+      } catch (err) {
+        errEl.textContent = err.message;
+      }
+    };
+
+    window.logoutUser = async function () {
+      await signOut(auth);
+      window.state.user = null;
+      window.state.plan = "Free";
+      window.saveState();
+      window.updateAuthUI();
+      window.updateProUI();
+    };
+  </script>
+</body>
+</html>
