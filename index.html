@@ -166,10 +166,28 @@
           </div>
         </section>
 
-        <!-- LIBRARY -->
+        <!-- GLOBAL ONLINE LIBRARY -->
         <section id="tab-library" class="hidden space-y-5">
-          <div class="flex flex-wrap items-center gap-2" id="category-filters"></div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="book-grid"></div>
+          <div class="rounded-3xl bg-[#191926] text-white p-5 md:p-7">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div><p class="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#D4F366]">QUANTUMedu Knowledge Hub</p>
+              <h3 class="text-2xl md:text-3xl font-extrabold mt-2">Explore the Global Library</h3>
+              <p class="text-sm text-gray-300 mt-2 max-w-2xl">Search millions of book records from Open Library by title, author or subject.</p></div>
+              <span class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold">🌍 Open Library</span>
+            </div>
+            <div class="mt-5 flex flex-col sm:flex-row gap-2">
+              <input id="library-search" type="search" placeholder="Search books, authors, subjects..." class="min-w-0 flex-1 rounded-2xl bg-white text-[#191926] px-4 py-3 text-sm outline-none" onkeydown="if(event.key==='Enter') searchOnlineLibrary()">
+              <button onclick="searchOnlineLibrary()" class="rounded-2xl bg-[#D4F366] text-[#191926] px-6 py-3 text-sm font-extrabold">Search Library</button>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-4" id="category-filters"></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div><h4 id="library-heading" class="font-extrabold text-lg text-[#191926]">Discover books</h4><p id="library-status" class="text-xs text-gray-500 mt-1">Search the global catalogue or explore the subjects above.</p></div>
+            <button onclick="showSavedOnlineBooks()" class="rounded-xl border border-gray-200 bg-white px-4 py-2 text-xs font-bold text-[#191926]">🔖 Saved books</button>
+          </div>
+          <div id="book-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+          <div id="library-more" class="hidden text-center"><button onclick="loadMoreOnlineBooks()" class="rounded-2xl border border-gray-200 bg-white px-6 py-3 text-sm font-bold">Load more books</button></div>
+          <p class="text-[10px] text-gray-400 leading-relaxed">Book information is provided by Open Library. Reading and borrowing availability depends on each book’s rights and access status. QUANTUMedu does not host these books.</p>
         </section>
 
         <!-- COURSES -->
@@ -412,7 +430,7 @@
     const defaultState = {
       user: null,
       plan: "Free", proRef: "", whatsappNumber: "", apiKey: "",
-      bookmarks: {}, notes: {}, progress: {}, completedLessons: {}, bestQuiz: null,
+      bookmarks: {}, notes: {}, progress: {}, completedLessons: {}, savedLibrary: {}, bestQuiz: null,
       chat: [{ role: "ai", text: "Hello! Try a math prompt like 'derivative of x^4', 'integral of x^2', 'solve 2x + 6 = 0', or add a Gemini API key in ⚙️ API Key." }]
     };
     let state = { ...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
@@ -680,6 +698,10 @@
       document.getElementById('tab-' + id).classList.remove('hidden');
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
+      if (id === 'library' && !onlineBooks.length) {
+        document.getElementById('library-search').value = librarySubject === 'All' ? 'Mathematics' : librarySubject;
+        searchOnlineLibrary(true);
+      }
       toggleDrawer(false);
     }
 
@@ -721,25 +743,132 @@
     }
     function toggleLesson(key) { if (state.completedLessons[key]) delete state.completedLessons[key]; else state.completedLessons[key] = true; saveState(); renderCourses(); }
 
+    let librarySubject = "All";
+    let onlineBooks = [];
+    let onlinePage = 1;
+    let onlineQuery = "";
+    let showingSavedOnlineBooks = false;
+    const LIBRARY_SUBJECTS = ["All", "Mathematics", "Physics", "Chemistry", "Computer Science", "Engineering", "Business"];
+
     function renderCategories() {
-      const cats = ["All", ...new Set(BOOKS.map(b => b.category))];
-      document.getElementById('category-filters').innerHTML = cats.map(c => `<button onclick="selectCategory('${c}')" class="px-4 py-1.5 rounded-full text-xs font-bold ${activeCategory === c ? 'bg-[#191926] text-[#D4F366]' : 'bg-white text-gray-600 border border-gray-200'}">${c}</button>`).join('');
+      const host = document.getElementById('category-filters');
+      host.innerHTML = LIBRARY_SUBJECTS.map(c => `<button onclick="selectCategory('${c}')" class="px-3 py-1.5 rounded-full text-[11px] font-bold ${librarySubject === c ? 'bg-[#D4F366] text-[#191926]' : 'bg-white/10 text-white hover:bg-white/20'}">${c}</button>`).join('');
     }
-    function selectCategory(cat) { activeCategory = cat; renderCategories(); filterLibrary(); }
+    function selectCategory(cat) {
+      librarySubject = cat;
+      showingSavedOnlineBooks = false;
+      renderCategories();
+      const input = document.getElementById('library-search');
+      if (cat !== "All") input.value = cat;
+      searchOnlineLibrary(true);
+    }
+    function escapeLibraryText(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function getOpenLibraryCover(book, size = "M") {
+      return book.cover_i ? `https://covers.openlibrary.org/b/id/${book.cover_i}-${size}.jpg` : "";
+    }
+    function isOnlineReadable(book) {
+      return book.ebook_access === "public" || (book.has_fulltext === true && Array.isArray(book.ia) && book.ia.length > 0);
+    }
+    function onlineBookCard(book) {
+      const key = book.key || book.id || "";
+      const title = escapeLibraryText(book.title || "Untitled");
+      const author = escapeLibraryText((book.author_name || ["Unknown author"]).slice(0, 2).join(", "));
+      const year = book.first_publish_year || "Year not listed";
+      const cover = getOpenLibraryCover(book);
+      const saved = !!state.savedLibrary?.[key];
+      const readable = isOnlineReadable(book);
+      const readUrl = readable && book.ia?.length ? `https://archive.org/details/${encodeURIComponent(book.ia[0])}` : `https://openlibrary.org${key}`;
+      return `<article class="bg-white rounded-3xl border border-gray-100 overflow-hidden flex flex-col shadow-sm">
+        <div class="h-48 bg-[#F0F1F7] flex items-center justify-center p-3">
+          ${cover ? `<img src="${cover}" alt="${title} cover" loading="lazy" class="h-full max-w-full object-contain rounded-lg" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')"><div class="hidden text-5xl">📘</div>` : `<div class="text-5xl">📘</div>`}
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-500">Global catalogue</p>
+          <h5 class="font-extrabold text-sm text-[#191926] mt-1 leading-snug">${title}</h5>
+          <p class="text-xs text-gray-500 mt-2">By ${author}</p>
+          <p class="text-[11px] text-gray-400 mt-1">First published: ${year} · ${book.edition_count || 1} edition(s)</p>
+          <div class="mt-auto pt-4 flex gap-2">
+            <a href="${readUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center rounded-xl px-3 py-2.5 text-[11px] font-extrabold ${readable ? 'bg-[#191926] text-[#D4F366]' : 'bg-gray-100 text-gray-700'}">${readable ? 'Read Online' : 'View Details'}</a>
+            <button onclick="toggleSaveOnlineBook('${encodeURIComponent(key)}')" class="rounded-xl border border-gray-200 px-3 py-2.5 text-sm" title="Save book">${saved ? '🔖' : '＋'}</button>
+          </div>
+          <p class="text-[10px] mt-2 ${readable ? 'text-emerald-600' : 'text-gray-400'}">${readable ? 'Online text access listed' : 'Access may require borrowing or purchase'}</p>
+        </div>
+      </article>`;
+    }
+    function renderOnlineBooks(list) {
+      const grid = document.getElementById('book-grid');
+      grid.innerHTML = list.length ? list.map(onlineBookCard).join('') : `<div class="col-span-full rounded-2xl bg-white p-8 text-center text-sm text-gray-500">No books to display. Try another search.</div>`;
+    }
+    async function searchOnlineLibrary(reset = true) {
+      const status = document.getElementById('library-status');
+      const grid = document.getElementById('book-grid');
+      showingSavedOnlineBooks = false;
+      if (reset) { onlinePage = 1; onlineBooks = []; }
+      const input = document.getElementById('library-search');
+      onlineQuery = (input.value || "").trim() || (librarySubject !== "All" ? librarySubject : "education");
+      status.textContent = "Searching Open Library…";
+      if (reset) grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-gray-500">Loading books…</div>`;
+      const query = encodeURIComponent(onlineQuery);
+      const fields = "key,title,author_name,first_publish_year,cover_i,edition_count,has_fulltext,ebook_access,ia";
+      try {
+        const response = await fetch(`https://openlibrary.org/search.json?q=${query}&fields=${fields}&limit=18&page=${onlinePage}`);
+        if (!response.ok) throw new Error(`Library service returned ${response.status}`);
+        const data = await response.json();
+        const results = data.docs || [];
+        onlineBooks = reset ? results : onlineBooks.concat(results);
+        document.getElementById('library-heading').textContent = `Results for “${onlineQuery}”`;
+        status.textContent = `${data.numFound?.toLocaleString?.() || results.length} catalogue matches · Showing ${onlineBooks.length}`;
+        renderOnlineBooks(onlineBooks);
+        document.getElementById('library-more').classList.toggle('hidden', onlineBooks.length >= (data.numFound || 0) || results.length < 18);
+      } catch (error) {
+        status.textContent = "Could not connect to Open Library. Check your internet connection and try again.";
+        if (reset) grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-rose-600">Library search failed. Please try again.</div>`;
+        document.getElementById('library-more').classList.add('hidden');
+      }
+    }
+    function loadMoreOnlineBooks() { onlinePage++; searchOnlineLibrary(false); }
+    function toggleSaveOnlineBook(encodedKey) {
+      const key = decodeURIComponent(encodedKey);
+      const found = onlineBooks.find(b => b.key === key);
+      if (!found) return;
+      state.savedLibrary = state.savedLibrary || {};
+      if (state.savedLibrary[key]) delete state.savedLibrary[key];
+      else state.savedLibrary[key] = found;
+      saveState();
+      if (showingSavedOnlineBooks) showSavedOnlineBooks();
+      else renderOnlineBooks(onlineBooks);
+    }
+    function showSavedOnlineBooks() {
+      showingSavedOnlineBooks = true;
+      const saved = Object.values(state.savedLibrary || {});
+      document.getElementById('library-heading').textContent = "Your saved books";
+      document.getElementById('library-status').textContent = `${saved.length} saved book(s) on this device`;
+      document.getElementById('library-more').classList.add('hidden');
+      renderOnlineBooks(saved);
+    }
+    function filterLibrary() {
+      const q = document.getElementById('global-search')?.value.toLowerCase().trim();
+      if (q && document.getElementById('tab-library') && !document.getElementById('tab-library').classList.contains('hidden')) {
+        document.getElementById('library-search').value = q;
+        searchOnlineLibrary(true);
+      }
+    }
+
     function renderBooks(list) {
-      document.getElementById('book-grid').innerHTML = list.map((b) => {
-        const realIdx = BOOKS.findIndex(x => x.id === b.id); const savedCh = state.progress[b.id] ?? 0;
-        const pct = Math.round(((savedCh + 1) / b.chapters.length) * 100); const hasBookmark = !!state.bookmarks[b.id];
+      const grid = document.getElementById('book-grid');
+      if (!grid) return;
+      grid.innerHTML = list.map((b) => {
+        const savedCh = state.progress[b.id] ?? 0;
+        const pct = Math.round(((savedCh + 1) / b.chapters.length) * 100);
+        const hasBookmark = !!state.bookmarks[b.id];
         return `<div class="bg-white p-5 rounded-3xl border border-gray-100 flex flex-col justify-between"><div>
           <div class="flex items-center justify-between gap-2"><p class="text-[11px] font-bold uppercase text-gray-400">${b.category}</p>${hasBookmark ? '<span class="text-[11px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">🔖 Saved</span>' : ''}</div>
           <h4 class="font-extrabold text-base text-[#191926] mt-1">${b.title}</h4><p class="text-xs text-gray-500 mt-1">By ${b.author} • ${b.pages}</p>
           <div class="mt-3"><div class="flex justify-between text-[11px] text-gray-500 mb-1"><span>Progress</span><span>${pct}%</span></div><div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden"><div class="bg-[#191926] h-full" style="width:${pct}%"></div></div></div>
-        </div><button onclick="openReader(${realIdx})" class="mt-4 w-full py-2.5 rounded-2xl bg-[#191926] text-[#D4F366] text-xs font-bold">${savedCh > 0 ? 'Continue Reading' : 'Read Now'}</button></div>`;
+        </div><button onclick="openReader(${BOOKS.indexOf(b)})" class="mt-4 w-full py-2.5 rounded-2xl bg-[#191926] text-[#D4F366] text-xs font-bold">${savedCh > 0 ? 'Continue Reading' : 'Read Now'}</button></div>`;
       }).join('');
-    }
-    function filterLibrary() {
-      const q = document.getElementById('global-search').value.toLowerCase().trim();
-      renderBooks(BOOKS.filter(b => (activeCategory === "All" || b.category === activeCategory) && (!q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.category.toLowerCase().includes(q))));
     }
 
     function openReader(bookIdx) {
