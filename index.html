@@ -23,7 +23,55 @@
     .nav-item:hover:not(.active) { color: #FFFFFF; background: rgba(255,255,255,0.06); }
     .dark-reader { background: #14141F !important; color: #E5E7EB !important; }
     .dark-reader .reader-card { background: #1E1E2E !important; border-color: #2D2D42 !important; color: #F3F4F6 !important; }
-  </style>
+  
+/* QUANTUMedu visual redesign — CSS only; app logic remains unchanged */
+:root{--q-blue:#0755d9;--q-blue-deep:#0639a8;--q-ink:#10265c;--q-muted:#63718e}
+html{background:#edf4ff}
+body{background:linear-gradient(145deg,#073db7 0%,#1267e8 48%,#eaf2ff 48%,#f7faff 100%)!important;color:var(--q-ink);padding:12px!important}
+#auth-gate{border:1px solid rgba(255,255,255,.7)!important;border-radius:30px!important;box-shadow:0 24px 70px rgba(4,31,99,.25)!important}
+#auth-gate>div:first-child>div:first-child{background:linear-gradient(145deg,#0868ed,#0639a8)!important;color:white!important;box-shadow:0 8px 20px rgba(7,85,217,.24)}
+#auth-gate h1{color:#10265c!important}
+#auth-gate button[type=submit]{background:linear-gradient(100deg,#0868ed,#0648c8)!important;color:white!important;box-shadow:0 8px 18px rgba(7,85,217,.2)}
+.glass-shell{background:#f4f7ff!important;border:1px solid rgba(255,255,255,.75);border-radius:30px!important;box-shadow:0 28px 80px rgba(3,29,92,.28)!important;min-height:min(92vh,1000px)}
+.sidebar{background:linear-gradient(180deg,#0755d9 0%,#0639a8 100%)!important;color:white}
+.sidebar .lime-accent,.lime-accent{background:#fff!important;color:#0755d9!important}
+.sidebar .nav-item{color:rgba(255,255,255,.82)!important}
+.sidebar .nav-item.active{background:#fff!important;color:#0755d9!important;box-shadow:0 7px 18px rgba(0,24,91,.16)}
+.sidebar .nav-item:hover:not(.active){color:white!important;background:rgba(255,255,255,.13)!important}
+.sidebar #pro-card-btn{background:#0739a8!important;color:#fff!important}
+main{background:linear-gradient(180deg,#f4f7ff 0%,#fff 55%,#f6f9ff 100%)}
+#page-title{color:#10265c!important}#page-subtitle{color:#63718e!important}
+#user-avatar{background:linear-gradient(145deg,#0b72f0,#0639a8)!important;color:white!important;box-shadow:0 5px 14px rgba(7,85,217,.2)}
+#auth-header-btn{background:#0755d9!important;color:white!important}
+#tab-dashboard> .grid>div,#tab-dashboard>div.bg-white,#tab-dashboard .bg-white{border:1px solid #e5edff!important;border-radius:23px!important;box-shadow:0 8px 24px rgba(20,63,135,.06)!important}
+#tab-dashboard>.grid>div{position:relative;overflow:hidden;padding:22px!important}
+#tab-dashboard>.grid>div h4{color:#10265c!important}
+#pro-vault-banner{background:linear-gradient(110deg,#0755d9,#0639a8)!important;border-radius:23px!important}
+#tab-library>div:first-child{background:linear-gradient(115deg,#0755d9,#0639a8)!important;border-radius:25px!important;box-shadow:0 12px 28px rgba(7,85,217,.16)}
+#tab-library .bg-white{border-color:#e5edff!important;box-shadow:0 8px 24px rgba(20,63,135,.05)}
+input,textarea,select{border-color:#dce6fb!important}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(7,85,217,.18)!important;border-color:#0755d9!important}
+button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:active{transform:scale(.98)}
+@media(max-width:1023px){
+ body{display:block!important;padding:0!important;background:#edf4ff!important}
+ .glass-shell{min-height:100dvh!important;width:100%!important;max-width:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+ main{padding:18px 15px 28px!important;overflow-x:hidden}
+ main>div>header{background:linear-gradient(110deg,#0755d9,#0639a8);margin:-18px -15px 22px!important;padding:18px 15px 20px!important;border-radius:0 0 24px 24px;color:white}
+ main>div>header #page-title,main>div>header #page-subtitle{color:white!important}
+ main>div>header button.lg\\:hidden{background:rgba(255,255,255,.16)!important;color:white!important;border:1px solid rgba(255,255,255,.2)}
+ main>div>header #auth-header-btn{background:white!important;color:#0755d9!important}
+ main>div>header #user-avatar{background:white!important;color:#0755d9!important}
+ #tab-dashboard>.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+ #tab-dashboard>.grid>div{padding:13px 10px!important;min-width:0;border-radius:19px!important}
+ #tab-dashboard>.grid>div h4{font-size:11px!important;line-height:1.35}
+ #tab-dashboard>.grid>div p{font-size:11px!important;line-height:1.35}
+ #tab-dashboard>div.bg-white{padding:18px!important}
+ #sidebar{box-shadow:15px 0 45px rgba(3,25,80,.24)}
+}
+@media(max-width:420px){#page-title{font-size:20px!important}#page-subtitle{font-size:12px!important}#tab-dashboard>.grid>div{padding:11px 8px!important}}
+
+</style>
 </head>
 <body class="min-h-screen p-2 md:p-6 flex items-center justify-center">
   <!-- SKRINI YA KWANZA: LOGIN & REGISTER GATE -->
