@@ -71,6 +71,97 @@ button:active{transform:scale(.98)}
 }
 @media(max-width:420px){#page-title{font-size:20px!important}#page-subtitle{font-size:12px!important}#tab-dashboard>.grid>div{padding:11px 8px!important}}
 
+
+/* Live blue welcome wallpaper — decorative only, no app logic changes */
+@keyframes quantumBlueFlow {
+  0%   { background-position: 0% 50%, 100% 0%, 0% 0%; }
+  50%  { background-position: 100% 50%, 0% 100%, 100% 100%; }
+  100% { background-position: 0% 50%, 100% 0%, 0% 0%; }
+}
+@keyframes quantumGlowDrift {
+  0%,100% { transform: translate3d(-2%,0,0) scale(1); opacity:.48; }
+  50% { transform: translate3d(3%,2%,0) scale(1.12); opacity:.78; }
+}
+@keyframes quantumShimmer {
+  0% { transform: translateX(-130%) rotate(12deg); opacity:0; }
+  18% { opacity:.22; }
+  55% { opacity:.12; }
+  100% { transform: translateX(230%) rotate(12deg); opacity:0; }
+}
+main>div>header {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:26px;
+  padding:22px 24px;
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(67,157,255,.62),transparent 42%),
+    radial-gradient(ellipse at 88% 82%,rgba(20,190,255,.36),transparent 38%),
+    linear-gradient(120deg,#0643b8 0%,#0755d9 48%,#07369e 100%) !important;
+  background-size:180% 180%,180% 180%,220% 220%;
+  animation:quantumBlueFlow 18s ease-in-out infinite;
+  box-shadow:0 16px 38px rgba(5,62,164,.22);
+}
+main>div>header::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:-35%;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 40%,rgba(255,255,255,.18) 0 2px,transparent 3px),
+    radial-gradient(circle at 74% 24%,rgba(255,255,255,.16) 0 3px,transparent 4px),
+    radial-gradient(circle at 62% 78%,rgba(255,255,255,.13) 0 2px,transparent 3px),
+    radial-gradient(ellipse at 72% 35%,rgba(89,183,255,.26),transparent 34%);
+  background-size:170px 150px,230px 190px,190px 170px,100% 100%;
+  animation:quantumGlowDrift 12s ease-in-out infinite;
+}
+main>div>header::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:-45%;
+  bottom:-45%;
+  left:0;
+  width:34%;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+  filter:blur(8px);
+  animation:quantumShimmer 11s ease-in-out infinite;
+}
+main>div>header>* { position:relative; z-index:1; }
+main>div>header #page-title,
+main>div>header #page-subtitle { color:#fff !important; text-shadow:0 1px 8px rgba(0,24,90,.16); }
+main>div>header #global-search {
+  background:rgba(255,255,255,.96)!important;
+  border:1px solid rgba(255,255,255,.7)!important;
+  box-shadow:0 6px 18px rgba(0,28,94,.12)!important;
+}
+main>div>header #auth-header-btn,
+main>div>header #logout-header-btn,
+main>div>header #user-avatar {
+  background:rgba(255,255,255,.96)!important;
+  color:#0755d9!important;
+  border:1px solid rgba(255,255,255,.75)!important;
+}
+main>div>header button.lg\\:hidden {
+  background:rgba(5,25,75,.82)!important;
+  color:#d4f366!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+}
+@media(max-width:1023px) {
+  main>div>header {
+    margin:-18px -15px 22px!important;
+    padding:22px 15px 24px!important;
+    border-radius:0 0 28px 28px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  main>div>header,main>div>header::before,main>div>header::after {
+    animation:none!important;
+  }
+}
+
 </style>
 </head>
 <body class="min-h-screen p-2 md:p-6 flex items-center justify-center">
